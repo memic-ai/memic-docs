@@ -37,6 +37,127 @@ PUBLIC_PATHS: set[str] = {
     "/api/v1/prompts/{name}",
 }
 
+# Per-operation metadata override. FastAPI auto-generates ugly summaries
+# ("Sdk Me", "Sdk List Projects") and verbose operationIds
+# ("sdk_me_api_v1_me_get") from the `sdk_*` handler function names. We
+# override both here so Mintlify renders clean page titles and the try-it
+# code samples use sensible identifiers. Keyed by `(path, method)`.
+OPERATION_OVERRIDES: dict[tuple[str, str], dict[str, str]] = {
+    ("/api/v1/me", "get"): {
+        "summary": "Get API key context",
+        "operationId": "getApiKeyContext",
+        "description": (
+            "Returns the organization, project, and environment resolved "
+            "from your API key. Useful for confirming which environment a "
+            "key is bound to before making other calls."
+        ),
+    },
+    ("/api/v1/projects", "get"): {
+        "summary": "List projects",
+        "operationId": "listProjects",
+        "description": "Returns all projects in your organization.",
+    },
+    ("/api/v1/search", "post"): {
+        "summary": "Semantic search",
+        "operationId": "search",
+        "description": (
+            "Run semantic search scoped to the environment resolved from "
+            "your API key. Returns ranked passages with source citations."
+        ),
+    },
+    ("/api/v1/chat", "post"): {
+        "summary": "Chat with documents",
+        "operationId": "chat",
+        "description": (
+            "Grounded question-answering over the indexed documents in your "
+            "environment. Returns an answer plus structured citations back "
+            "to the source files."
+        ),
+    },
+    ("/api/v1/files", "get"): {
+        "summary": "List files",
+        "operationId": "listFiles",
+        "description": (
+            "Return a paginated list of files in the environment. Use the "
+            "`page` and `page_size` query parameters to iterate."
+        ),
+    },
+    ("/api/v1/files/init", "post"): {
+        "summary": "Initialize file upload",
+        "operationId": "initFileUpload",
+        "description": (
+            "Start a file upload by requesting a presigned URL. PUT the file "
+            "contents directly to the returned URL, then call "
+            "`POST /files/{file_id}/confirm` to trigger processing."
+        ),
+    },
+    ("/api/v1/files/{file_id}/confirm", "post"): {
+        "summary": "Confirm file upload",
+        "operationId": "confirmFileUpload",
+        "description": (
+            "Signal that the file has been uploaded to the presigned URL "
+            "returned by `/files/init`. Memic queues the file for chunking, "
+            "embedding, and indexing."
+        ),
+    },
+    ("/api/v1/files/{file_id}/status", "get"): {
+        "summary": "Get file status",
+        "operationId": "getFileStatus",
+        "description": (
+            "Return the processing status of a file. Poll this endpoint "
+            "until `status` is `ready` before issuing search or chat "
+            "queries that expect the file's content."
+        ),
+    },
+    ("/api/v1/files/{file_id}", "delete"): {
+        "summary": "Delete file",
+        "operationId": "deleteFile",
+        "description": (
+            "Delete a file along with its associated chunks, embeddings, "
+            "and vectors. This operation is irreversible."
+        ),
+    },
+    ("/api/v1/prompts/{name}", "get"): {
+        "summary": "Get prompt",
+        "operationId": "getPrompt",
+        "description": (
+            "Fetch the currently-live version of a managed prompt by name. "
+            "Prompt names are scoped to the environment resolved from your "
+            "API key."
+        ),
+    },
+}
+
+
+def clean_operations(paths: dict) -> None:
+    """Strip redundant x-api-key parameters and apply operation overrides.
+
+    FastAPI emits `x-api-key` as an explicit header parameter on every
+    operation (because `require_sdk_auth` uses `Header(...)`). We convert
+    that to an OpenAPI security requirement instead, so Mintlify renders
+    ONE auth input (driven by `securitySchemes.MemicApiKey`) rather than
+    duplicating the field.
+
+    Also applies `OPERATION_OVERRIDES` for summary/operationId/description.
+    """
+    for path, methods in paths.items():
+        for method, op in methods.items():
+            # Remove x-api-key from parameters (handled by security instead)
+            params = op.get("parameters", [])
+            op["parameters"] = [
+                p for p in params if p.get("name", "").lower() != "x-api-key"
+            ]
+            if not op["parameters"]:
+                op.pop("parameters", None)
+
+            # Mark each operation as requiring the MemicApiKey security scheme
+            op["security"] = [{"MemicApiKey": []}]
+
+            # Apply metadata override if we have one
+            override = OPERATION_OVERRIDES.get((path, method))
+            if override:
+                op.update(override)
+
 
 def load_spec(source: str) -> dict:
     if source.startswith(("http://", "https://")):
@@ -59,6 +180,28 @@ def filter_spec(spec: dict) -> dict:
         for p in sorted(missing):
             print(f"  - {p}", file=sys.stderr)
 
+    # Clean each operation: remove redundant x-api-key params, apply
+    # summary/operationId overrides, mark security requirement.
+    clean_operations(filtered_paths)
+
+    # Replace securitySchemes with a single clean MemicApiKey scheme.
+    # The upstream spec includes an unused `HTTPBearer` scheme that's a
+    # leftover from an old dependency — prune it so Mintlify doesn't
+    # render a second auth input.
+    components = spec.setdefault("components", {})
+    components["securitySchemes"] = {
+        "MemicApiKey": {
+            "type": "apiKey",
+            "in": "header",
+            "name": "X-API-Key",
+            "description": (
+                "Memic API key. Every key is bound to exactly one "
+                "environment — get one from the Memic dashboard under "
+                "API Keys."
+            ),
+        }
+    }
+
     # Customize metadata for the public docs
     spec["info"] = {
         **spec.get("info", {}),
@@ -70,6 +213,12 @@ def filter_spec(spec: dict) -> dict:
         ),
     }
     spec["paths"] = filtered_paths
+
+    # Global security default — every operation already sets this
+    # explicitly in clean_operations, but setting it globally too is a
+    # belt-and-braces signal to downstream tooling.
+    spec["security"] = [{"MemicApiKey": []}]
+
     return spec
 
 

@@ -129,12 +129,6 @@
     },
     "examples": {
       "languages": ["python", "curl", "javascript"]
-    },
-    "mdx": {
-      "auth": {
-        "method": "key",
-        "name": "X-API-Key"
-      }
     }
   }
 }

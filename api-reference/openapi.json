@@ -11,22 +11,9 @@
         "tags": [
           "API"
         ],
-        "summary": "Sdk Me",
-        "description": "Return the context resolved from the API key.\n\nUseful for SDK clients to confirm which org/project/environment\ntheir key is bound to.",
-        "operationId": "sdk_me_api_v1_me_get",
-        "parameters": [
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Memic API key",
-              "title": "X-Api-Key"
-            },
-            "description": "Memic API key"
-          }
-        ],
+        "summary": "Get API key context",
+        "description": "Returns the organization, project, and environment resolved from your API key. Useful for confirming which environment a key is bound to before making other calls.",
+        "operationId": "getApiKeyContext",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -48,7 +35,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "MemicApiKey": []
+          }
+        ]
       }
     },
     "/api/v1/projects": {
@@ -56,22 +48,9 @@
         "tags": [
           "API"
         ],
-        "summary": "Sdk List Projects",
-        "description": "List all projects in the organization.",
-        "operationId": "sdk_list_projects_api_v1_projects_get",
-        "parameters": [
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Memic API key",
-              "title": "X-Api-Key"
-            },
-            "description": "Memic API key"
-          }
-        ],
+        "summary": "List projects",
+        "description": "Returns all projects in your organization.",
+        "operationId": "listProjects",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -97,7 +76,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "MemicApiKey": []
+          }
+        ]
       }
     },
     "/api/v1/search": {
@@ -105,22 +89,9 @@
         "tags": [
           "API"
         ],
-        "summary": "Sdk Search",
-        "description": "Semantic search scoped to the API key's environment.",
-        "operationId": "sdk_search_api_v1_search_post",
-        "parameters": [
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Memic API key",
-              "title": "X-Api-Key"
-            },
-            "description": "Memic API key"
-          }
-        ],
+        "summary": "Semantic search",
+        "description": "Run semantic search scoped to the environment resolved from your API key. Returns ranked passages with source citations.",
+        "operationId": "search",
         "requestBody": {
           "required": true,
           "content": {
@@ -152,7 +123,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "MemicApiKey": []
+          }
+        ]
       }
     },
     "/api/v1/chat": {
@@ -160,22 +136,9 @@
         "tags": [
           "API"
         ],
-        "summary": "Sdk Chat",
-        "description": "Chat with documents scoped to the API key's environment.",
-        "operationId": "sdk_chat_api_v1_chat_post",
-        "parameters": [
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Memic API key",
-              "title": "X-Api-Key"
-            },
-            "description": "Memic API key"
-          }
-        ],
+        "summary": "Chat with documents",
+        "description": "Grounded question-answering over the indexed documents in your environment. Returns an answer plus structured citations back to the source files.",
+        "operationId": "chat",
         "requestBody": {
           "required": true,
           "content": {
@@ -207,7 +170,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "MemicApiKey": []
+          }
+        ]
       }
     },
     "/api/v1/files/init": {
@@ -215,22 +183,9 @@
         "tags": [
           "API"
         ],
-        "summary": "Sdk Init File Upload",
-        "description": "Initialize file upload and get a presigned URL.\n\nThe environment_slug on the request body is ignored \u2014 the environment\nis always determined by the API key.",
-        "operationId": "sdk_init_file_upload_api_v1_files_init_post",
-        "parameters": [
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Memic API key",
-              "title": "X-Api-Key"
-            },
-            "description": "Memic API key"
-          }
-        ],
+        "summary": "Initialize file upload",
+        "description": "Start a file upload by requesting a presigned URL. PUT the file contents directly to the returned URL, then call `POST /files/{file_id}/confirm` to trigger processing.",
+        "operationId": "initFileUpload",
         "requestBody": {
           "required": true,
           "content": {
@@ -262,7 +217,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "MemicApiKey": []
+          }
+        ]
       }
     },
     "/api/v1/files/{file_id}/confirm": {
@@ -270,9 +230,9 @@
         "tags": [
           "API"
         ],
-        "summary": "Sdk Confirm File Upload",
-        "description": "Confirm that a file has been uploaded to the presigned URL.",
-        "operationId": "sdk_confirm_file_upload_api_v1_files__file_id__confirm_post",
+        "summary": "Confirm file upload",
+        "description": "Signal that the file has been uploaded to the presigned URL returned by `/files/init`. Memic queues the file for chunking, embedding, and indexing.",
+        "operationId": "confirmFileUpload",
         "parameters": [
           {
             "name": "file_id",
@@ -283,17 +243,6 @@
               "format": "uuid",
               "title": "File Id"
             }
-          },
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Memic API key",
-              "title": "X-Api-Key"
-            },
-            "description": "Memic API key"
           }
         ],
         "responses": {
@@ -317,7 +266,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "MemicApiKey": []
+          }
+        ]
       }
     },
     "/api/v1/files/{file_id}/status": {
@@ -325,9 +279,9 @@
         "tags": [
           "API"
         ],
-        "summary": "Sdk Get File Status",
-        "description": "Get processing status for a file.",
-        "operationId": "sdk_get_file_status_api_v1_files__file_id__status_get",
+        "summary": "Get file status",
+        "description": "Return the processing status of a file. Poll this endpoint until `status` is `ready` before issuing search or chat queries that expect the file's content.",
+        "operationId": "getFileStatus",
         "parameters": [
           {
             "name": "file_id",
@@ -338,17 +292,6 @@
               "format": "uuid",
               "title": "File Id"
             }
-          },
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Memic API key",
-              "title": "X-Api-Key"
-            },
-            "description": "Memic API key"
           }
         ],
         "responses": {
@@ -372,7 +315,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "MemicApiKey": []
+          }
+        ]
       }
     },
     "/api/v1/files": {
@@ -380,9 +328,9 @@
         "tags": [
           "API"
         ],
-        "summary": "Sdk List Files",
-        "description": "List files in the API key's environment.",
-        "operationId": "sdk_list_files_api_v1_files_get",
+        "summary": "List files",
+        "description": "Return a paginated list of files in the environment. Use the `page` and `page_size` query parameters to iterate.",
+        "operationId": "listFiles",
         "parameters": [
           {
             "name": "page",
@@ -406,17 +354,6 @@
               "default": 50,
               "title": "Page Size"
             }
-          },
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Memic API key",
-              "title": "X-Api-Key"
-            },
-            "description": "Memic API key"
           }
         ],
         "responses": {
@@ -440,7 +377,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "MemicApiKey": []
+          }
+        ]
       }
     },
     "/api/v1/files/{file_id}": {
@@ -448,9 +390,9 @@
         "tags": [
           "API"
         ],
-        "summary": "Sdk Delete File",
-        "description": "Delete a file and all associated data.",
-        "operationId": "sdk_delete_file_api_v1_files__file_id__delete",
+        "summary": "Delete file",
+        "description": "Delete a file along with its associated chunks, embeddings, and vectors. This operation is irreversible.",
+        "operationId": "deleteFile",
         "parameters": [
           {
             "name": "file_id",
@@ -461,17 +403,6 @@
               "format": "uuid",
               "title": "File Id"
             }
-          },
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Memic API key",
-              "title": "X-Api-Key"
-            },
-            "description": "Memic API key"
           }
         ],
         "responses": {
@@ -488,7 +419,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "MemicApiKey": []
+          }
+        ]
       }
     },
     "/api/v1/prompts/{name}": {
@@ -496,9 +432,9 @@
         "tags": [
           "Prompts"
         ],
-        "summary": "Get the live version of a prompt by name",
-        "description": "Fetches the currently-live version of a prompt, identified by its unique name within the API key's environment. Returns the raw markdown body along with the variable names detected in it so the SDK can render it client-side. Returns 404 if no prompt with that name exists in this environment or if it has no live version.",
-        "operationId": "get_live_prompt_api_v1_prompts__name__get",
+        "summary": "Get prompt",
+        "description": "Fetch the currently-live version of a managed prompt by name. Prompt names are scoped to the environment resolved from your API key.",
+        "operationId": "getPrompt",
         "parameters": [
           {
             "name": "name",
@@ -508,17 +444,6 @@
               "type": "string",
               "title": "Name"
             }
-          },
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Memic API key",
-              "title": "X-Api-Key"
-            },
-            "description": "Memic API key"
           }
         ],
         "responses": {
@@ -542,7 +467,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "MemicApiKey": []
+          }
+        ]
       }
     }
   },
@@ -7184,10 +7114,17 @@
       }
     },
     "securitySchemes": {
-      "HTTPBearer": {
-        "type": "http",
-        "scheme": "bearer"
+      "MemicApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Memic API key. Every key is bound to exactly one environment \u2014 get one from the Memic dashboard under API Keys."
       }
     }
-  }
+  },
+  "security": [
+    {
+      "MemicApiKey": []
+    }
+  ]
 }
