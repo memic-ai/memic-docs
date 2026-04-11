@@ -12,7 +12,7 @@ Usage:
 
     # Or against prod:
     python scripts/filter_openapi.py \
-        https://memic-backend-prod.up.railway.app/openapi.json \
+        https://api.memic.ai/openapi.json \
         api-reference/openapi.json
 
 Run this whenever the backend spec changes and you need to refresh the docs.
@@ -176,7 +176,14 @@ def clean_operations(paths: dict) -> None:
 
 def load_spec(source: str) -> dict:
     if source.startswith(("http://", "https://")):
-        with urllib.request.urlopen(source) as response:
+        # Cloudflare's bot-management rules 403 the default Python urllib
+        # user-agent. Send a browser-ish UA so the fetch succeeds against
+        # Cloudflare-fronted hostnames like api.memic.ai.
+        req = urllib.request.Request(
+            source,
+            headers={"User-Agent": "Mozilla/5.0 memic-docs-builder/1.0"},
+        )
+        with urllib.request.urlopen(req) as response:
             return json.loads(response.read())
     with open(source, "r", encoding="utf-8") as f:
         return json.load(f)
@@ -235,7 +242,7 @@ def filter_spec(spec: dict) -> dict:
     # shouldn't appear in the server dropdown.
     spec["servers"] = [
         {
-            "url": "https://memic-backend-prod.up.railway.app/api/v1",
+            "url": "https://api.memic.ai/api/v1",
             "description": "Production",
         },
     ]

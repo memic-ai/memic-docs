@@ -71,7 +71,7 @@ python3 scripts/filter_openapi.py \
 
 # From production (once deployed)
 python3 scripts/filter_openapi.py \
-  https://memic-backend-prod.up.railway.app/openapi.json \
+  https://api.memic.ai/openapi.json \
   api-reference/openapi.json
 
 git add api-reference/openapi.json

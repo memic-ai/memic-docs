@@ -24,7 +24,7 @@ for hit in results.semantic:
 Or via HTTP:
 
 ```bash
-curl https://memic-backend-prod.up.railway.app/api/v1/search \
+curl https://api.memic.ai/api/v1/search \
   -H "X-API-Key: $MEMIC_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"query": "what is our refund policy", "top_k": 5}'
