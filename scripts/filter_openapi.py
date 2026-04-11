@@ -223,18 +223,14 @@ def filter_spec(spec: dict) -> dict:
     }
     spec["paths"] = filtered_paths
 
-    # Explicit server URLs. Without this, Mintlify's try-it playground
-    # falls back to the `https://api.example.com` placeholder. Production
-    # is listed first so it's the default; QA is selectable via the
-    # server dropdown in the try-it panel.
+    # Explicit server URL. Without this, Mintlify's try-it playground
+    # falls back to the `https://api.example.com` placeholder. Only prod
+    # is exposed in public docs — QA is an internal environment and
+    # shouldn't appear in the server dropdown.
     spec["servers"] = [
         {
             "url": "https://memic-backend-prod.up.railway.app/api/v1",
             "description": "Production",
-        },
-        {
-            "url": "https://memic-backend-qa.up.railway.app/api/v1",
-            "description": "QA (staging)",
         },
     ]
 

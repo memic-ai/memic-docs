@@ -7126,10 +7126,6 @@
     {
       "url": "https://memic-backend-prod.up.railway.app/api/v1",
       "description": "Production"
-    },
-    {
-      "url": "https://memic-backend-qa.up.railway.app/api/v1",
-      "description": "QA (staging)"
     }
   ],
   "tags": [
