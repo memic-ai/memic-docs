@@ -7124,7 +7124,7 @@
   },
   "servers": [
     {
-      "url": "https://api.memic.ai/api/v1",
+      "url": "https://api.memic.ai",
       "description": "Production"
     }
   ],

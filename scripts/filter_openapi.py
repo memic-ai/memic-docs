@@ -240,9 +240,16 @@ def filter_spec(spec: dict) -> dict:
     # falls back to the `https://api.example.com` placeholder. Only prod
     # is exposed in public docs — QA is an internal environment and
     # shouldn't appear in the server dropdown.
+    #
+    # IMPORTANT: the URL must NOT include `/api/v1` — FastAPI generates
+    # path entries that already include the `/api/v1` prefix (because
+    # the backend mounts `api_router` at that prefix). Mintlify
+    # concatenates `servers[].url` + the operation path, so including
+    # `/api/v1` here produces `https://api.memic.ai/api/v1/api/v1/me`
+    # in the try-it playground and every request 404s.
     spec["servers"] = [
         {
-            "url": "https://api.memic.ai/api/v1",
+            "url": "https://api.memic.ai",
             "description": "Production",
         },
     ]
