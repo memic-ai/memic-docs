@@ -9,7 +9,7 @@
     "/api/v1/me": {
       "get": {
         "tags": [
-          "API"
+          "Endpoints"
         ],
         "summary": "Get API key context",
         "description": "Returns the organization, project, and environment resolved from your API key. Useful for confirming which environment a key is bound to before making other calls.",
@@ -46,7 +46,7 @@
     "/api/v1/projects": {
       "get": {
         "tags": [
-          "API"
+          "Endpoints"
         ],
         "summary": "List projects",
         "description": "Returns all projects in your organization.",
@@ -87,7 +87,7 @@
     "/api/v1/search": {
       "post": {
         "tags": [
-          "API"
+          "Endpoints"
         ],
         "summary": "Semantic search",
         "description": "Run semantic search scoped to the environment resolved from your API key. Returns ranked passages with source citations.",
@@ -134,7 +134,7 @@
     "/api/v1/chat": {
       "post": {
         "tags": [
-          "API"
+          "Endpoints"
         ],
         "summary": "Chat with documents",
         "description": "Grounded question-answering over the indexed documents in your environment. Returns an answer plus structured citations back to the source files.",
@@ -181,7 +181,7 @@
     "/api/v1/files/init": {
       "post": {
         "tags": [
-          "API"
+          "Endpoints"
         ],
         "summary": "Initialize file upload",
         "description": "Start a file upload by requesting a presigned URL. PUT the file contents directly to the returned URL, then call `POST /files/{file_id}/confirm` to trigger processing.",
@@ -228,7 +228,7 @@
     "/api/v1/files/{file_id}/confirm": {
       "post": {
         "tags": [
-          "API"
+          "Endpoints"
         ],
         "summary": "Confirm file upload",
         "description": "Signal that the file has been uploaded to the presigned URL returned by `/files/init`. Memic queues the file for chunking, embedding, and indexing.",
@@ -277,7 +277,7 @@
     "/api/v1/files/{file_id}/status": {
       "get": {
         "tags": [
-          "API"
+          "Endpoints"
         ],
         "summary": "Get file status",
         "description": "Return the processing status of a file. Poll this endpoint until `status` is `ready` before issuing search or chat queries that expect the file's content.",
@@ -326,7 +326,7 @@
     "/api/v1/files": {
       "get": {
         "tags": [
-          "API"
+          "Endpoints"
         ],
         "summary": "List files",
         "description": "Return a paginated list of files in the environment. Use the `page` and `page_size` query parameters to iterate.",
@@ -388,7 +388,7 @@
     "/api/v1/files/{file_id}": {
       "delete": {
         "tags": [
-          "API"
+          "Endpoints"
         ],
         "summary": "Delete file",
         "description": "Delete a file along with its associated chunks, embeddings, and vectors. This operation is irreversible.",
@@ -430,7 +430,7 @@
     "/api/v1/prompts/{name}": {
       "get": {
         "tags": [
-          "Prompts"
+          "Endpoints"
         ],
         "summary": "Get prompt",
         "description": "Fetch the currently-live version of a managed prompt by name. Prompt names are scoped to the environment resolved from your API key.",
@@ -7122,6 +7122,22 @@
       }
     }
   },
+  "servers": [
+    {
+      "url": "https://memic-backend-prod.up.railway.app/api/v1",
+      "description": "Production"
+    },
+    {
+      "url": "https://memic-backend-qa.up.railway.app/api/v1",
+      "description": "QA (staging)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Endpoints",
+      "description": "All 10 Memic API endpoints."
+    }
+  ],
   "security": [
     {
       "MemicApiKey": []

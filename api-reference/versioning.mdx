@@ -6,7 +6,7 @@ description: "How the Memic API is versioned and what happens when we ship a bre
 The Memic API is versioned via the URL path:
 
 ```
-https://api.memic.ai/api/v1/...
+https://memic-backend-prod.up.railway.app/api/v1/...
 ```
 
 The current stable version is **`v1`**. You're always on the version in the
@@ -66,7 +66,7 @@ We will not remove `v1` before the 12-month window expires.
 ## Checking the current version
 
 ```bash
-curl https://api.memic.ai/api/v1/me \
+curl https://memic-backend-prod.up.railway.app/api/v1/me \
   -H "X-API-Key: mk_live_..."
 ```
 

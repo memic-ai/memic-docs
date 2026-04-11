@@ -138,6 +138,10 @@ def clean_operations(paths: dict) -> None:
     ONE auth input (driven by `securitySchemes.MemicApiKey`) rather than
     duplicating the field.
 
+    Normalize every operation's tags to a single value so Mintlify renders
+    all endpoints in one flat group in the sidebar instead of splitting
+    them by backend-side tags (`API`, `Prompts`, etc.).
+
     Also applies `OPERATION_OVERRIDES` for summary/operationId/description.
     """
     for path, methods in paths.items():
@@ -152,6 +156,11 @@ def clean_operations(paths: dict) -> None:
 
             # Mark each operation as requiring the MemicApiKey security scheme
             op["security"] = [{"MemicApiKey": []}]
+
+            # Collapse all per-operation tags into a single tag so Mintlify
+            # renders one unified endpoint group instead of splitting by
+            # backend-side routers.
+            op["tags"] = ["Endpoints"]
 
             # Apply metadata override if we have one
             override = OPERATION_OVERRIDES.get((path, method))
@@ -213,6 +222,31 @@ def filter_spec(spec: dict) -> dict:
         ),
     }
     spec["paths"] = filtered_paths
+
+    # Explicit server URLs. Without this, Mintlify's try-it playground
+    # falls back to the `https://api.example.com` placeholder. Production
+    # is listed first so it's the default; QA is selectable via the
+    # server dropdown in the try-it panel.
+    spec["servers"] = [
+        {
+            "url": "https://memic-backend-prod.up.railway.app/api/v1",
+            "description": "Production",
+        },
+        {
+            "url": "https://memic-backend-qa.up.railway.app/api/v1",
+            "description": "QA (staging)",
+        },
+    ]
+
+    # Top-level tags metadata. Mintlify reads this to render the
+    # endpoint group in the sidebar. Keep it to a single entry matching
+    # the per-operation tag we set in clean_operations().
+    spec["tags"] = [
+        {
+            "name": "Endpoints",
+            "description": "All 10 Memic API endpoints.",
+        }
+    ]
 
     # Global security default — every operation already sets this
     # explicitly in clean_operations, but setting it globally too is a
