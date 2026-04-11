@@ -4,11 +4,29 @@
   "name": "Memic",
   "description": "Memory for your AI applications. Ingest documents, search, chat, and manage prompts with a single API key.",
   "colors": {
-    "primary": "#6366F1",
-    "light": "#818CF8",
-    "dark": "#4F46E5"
+    "primary": "#16a34a",
+    "light": "#4ade80",
+    "dark": "#15803d"
+  },
+  "background": {
+    "color": {
+      "light": "#ffffff",
+      "dark": "#0d0d0d"
+    }
+  },
+  "appearance": {
+    "default": "dark",
+    "strict": false
   },
   "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://memic.ai"
+  },
+  "fonts": {
+    "family": "Inter"
+  },
   "navigation": {
     "tabs": [
       {
