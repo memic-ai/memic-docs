@@ -1,0 +1,122 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Memic",
+  "description": "Memory for your AI applications. Ingest documents, search, chat, and manage prompts with a single API key.",
+  "colors": {
+    "primary": "#6366F1",
+    "light": "#818CF8",
+    "dark": "#4F46E5"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "core-concepts",
+              "quickstart-python",
+              "quickstart-curl"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/ingestion",
+              "guides/search",
+              "guides/chat",
+              "guides/environments",
+              "guides/prompts",
+              "guides/production-checklist"
+            ]
+          },
+          {
+            "group": "Recipes",
+            "pages": [
+              "recipes/chatbot-with-memory",
+              "recipes/per-customer-isolation",
+              "recipes/multi-tenant-rag"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/authentication",
+              "api-reference/errors",
+              "api-reference/rate-limits",
+              "api-reference/pagination",
+              "api-reference/versioning"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "openapi": "api-reference/openapi.json"
+          }
+        ]
+      },
+      {
+        "tab": "SDKs",
+        "groups": [
+          {
+            "group": "Python",
+            "pages": [
+              "sdks/python/installation",
+              "sdks/python/reference"
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "GitHub",
+          "href": "https://github.com/memic-ai",
+          "icon": "github"
+        }
+      ]
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Dashboard",
+        "href": "https://memic.ai/dashboard"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get API Key",
+      "href": "https://memic.ai/dashboard/api-keys"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/memic-ai"
+    }
+  },
+  "api": {
+    "playground": {
+      "display": "interactive"
+    },
+    "examples": {
+      "languages": ["python", "curl", "javascript"]
+    },
+    "mdx": {
+      "auth": {
+        "method": "key",
+        "name": "X-API-Key"
+      }
+    }
+  }
+}

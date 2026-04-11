@@ -1,0 +1,111 @@
+---
+title: "Search & retrieval"
+description: "Query semantics, top-k tuning, filters, and how Memic routes queries."
+---
+
+Memic's search endpoint returns passages from your indexed documents ranked
+by semantic similarity to your query. It's the retrieval layer you'd use to
+ground an LLM's answer, power a search UI, or both.
+
+## The basics
+
+```python
+results = client.search("what is our refund policy")
+
+for hit in results.semantic:
+    print(f"[{hit.score:.2f}] {hit.text[:200]}...")
+    print(f"   from {hit.source.file_name}")
+```
+
+Or via HTTP:
+
+```bash
+curl https://api.memic.ai/api/v1/search \
+  -H "X-API-Key: $MEMIC_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "what is our refund policy", "top_k": 5}'
+```
+
+## Response shape
+
+```json
+{
+  "query": "what is our refund policy",
+  "results": {
+    "semantic": [
+      {
+        "text": "Customers may request a refund within 30 days...",
+        "score": 0.87,
+        "source": {
+          "file_id": "...",
+          "file_name": "policies.pdf",
+          "page": 4
+        }
+      }
+    ],
+    "structured": null
+  },
+  "total_results": 3,
+  "routing": {
+    "route": "semantic",
+    "reasoning": "Natural language query over document content."
+  }
+}
+```
+
+## Tuning `top_k`
+
+The `top_k` parameter controls how many passages are returned. Defaults:
+
+- **Default:** `5`
+- **For RAG prompts** feeding an LLM: `5` to `10`
+- **For search UIs** with a ranked list: `20` to `50`
+
+Higher `top_k` values cost more latency because more vectors are compared
+and more passage text is returned.
+
+## Query routing
+
+Memic classifies each query and routes it:
+
+- **Semantic** — natural language questions answered from document content
+- **Structured** — queries that look like database filters, answered from
+  connector-backed data sources
+
+Most customers only use the semantic route. If you have connectors attached
+to your environment, structured queries automatically go to them.
+
+## Filtering
+
+Scope searches to specific folders or file types via the `filters` field:
+
+```python
+results = client.search(
+    query="refund policy",
+    filters={"folder": "legal", "file_types": ["pdf"]}
+)
+```
+
+## Debugging results
+
+If search isn't returning what you expect:
+
+1. **Verify the file is `ready`** — call `GET /files/{id}/status`. If it's
+   still `processing`, passages aren't indexed yet.
+2. **Check the `reasoning` field** — if Memic routed to structured but you
+   expected semantic, rephrase the query.
+3. **Inspect `total_results`** — if it's `0`, no chunks matched at all. Try a
+   broader query or verify content is in the expected environment.
+4. **Check the environment** — `GET /me` confirms which environment your key
+   is bound to. Make sure that's where your files live.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Chat guide" icon="comments" href="/guides/chat">
+    Use search results to power grounded LLM answers.
+  </Card>
+  <Card title="API reference" icon="code" href="/api-reference/introduction">
+    Full search endpoint docs.
+  </Card>
+</CardGroup>

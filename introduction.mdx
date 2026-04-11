@@ -1,0 +1,62 @@
+---
+title: "What is Memic?"
+description: "Memory for your AI applications — ingest, search, chat, and manage prompts with a single API key."
+---
+
+Memic is a memory layer for AI applications. Drop in a single API key and your
+app can ingest documents, run semantic search, chat over your data, and load
+managed prompts — all scoped to an isolated environment so different customers
+or stages never leak into each other.
+
+<CardGroup cols={2}>
+  <Card title="5-minute quickstart" icon="rocket" href="/quickstart-python">
+    Install the Python SDK and make your first search call.
+  </Card>
+  <Card title="Core concepts" icon="diagram-project" href="/core-concepts">
+    Organizations, projects, environments, and folders.
+  </Card>
+  <Card title="API reference" icon="code" href="/api-reference/introduction">
+    The full REST API — 10 endpoints.
+  </Card>
+  <Card title="Python SDK" icon="python" href="/sdks/python/installation">
+    The `memic` package on PyPI.
+  </Card>
+</CardGroup>
+
+## What Memic gives you
+
+- **Document ingestion** — upload files once, Memic chunks, embeds, and indexes them
+- **Semantic search** — query your knowledge base with intent-aware retrieval
+- **Chat over your data** — grounded answers with citations back to source documents
+- **Managed prompts** — version, edit, and roll out prompts without redeploying code
+- **Multi-tenancy by design** — each API key is locked to exactly one environment, so you can't accidentally query across tenants
+
+## The shape of the API
+
+Every Memic API call looks like this:
+
+```bash
+curl https://api.memic.ai/api/v1/search \
+  -H "X-API-Key: mk_live_..." \
+  -H "Content-Type: application/json" \
+  -d '{"query": "what is our refund policy"}'
+```
+
+No `org_id`, no `project_id`, no `environment_slug` in the URL. Your API key
+already knows. Swap the key, swap the environment — your code doesn't change.
+
+## Who Memic is for
+
+- Teams embedding RAG into customer-facing products who want isolation between
+  customers without building the multi-tenancy plumbing themselves
+- Developers prototyping memory-backed agents who want a managed ingestion +
+  search + chat pipeline instead of stitching together Pinecone, OpenAI,
+  chunking libraries, and retry logic
+- Platforms offering "knowledge base" features to their own customers, where
+  each customer's data must stay in a dedicated environment
+
+## Ready to try it?
+
+<Card title="Start with the Python quickstart" icon="arrow-right" href="/quickstart-python" horizontal>
+  Install, authenticate, upload a file, and search — in five minutes.
+</Card>

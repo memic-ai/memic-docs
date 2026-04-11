@@ -1,0 +1,7193 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Memic API",
+    "description": "Memic is a memory layer for AI applications. The Memic API lets you ingest documents, run semantic search and chat, and manage prompts \u2014 all scoped to an environment via a single API key.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/me": {
+      "get": {
+        "tags": [
+          "API"
+        ],
+        "summary": "Sdk Me",
+        "description": "Return the context resolved from the API key.\n\nUseful for SDK clients to confirm which org/project/environment\ntheir key is bound to.",
+        "operationId": "sdk_me_api_v1_me_get",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Memic API key",
+              "title": "X-Api-Key"
+            },
+            "description": "Memic API key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiKeyInfoResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects": {
+      "get": {
+        "tags": [
+          "API"
+        ],
+        "summary": "Sdk List Projects",
+        "description": "List all projects in the organization.",
+        "operationId": "sdk_list_projects_api_v1_projects_get",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Memic API key",
+              "title": "X-Api-Key"
+            },
+            "description": "Memic API key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProjectResponse"
+                  },
+                  "title": "Response Sdk List Projects Api V1 Projects Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/search": {
+      "post": {
+        "tags": [
+          "API"
+        ],
+        "summary": "Sdk Search",
+        "description": "Semantic search scoped to the API key's environment.",
+        "operationId": "sdk_search_api_v1_search_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Memic API key",
+              "title": "X-Api-Key"
+            },
+            "description": "Memic API key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat": {
+      "post": {
+        "tags": [
+          "API"
+        ],
+        "summary": "Sdk Chat",
+        "description": "Chat with documents scoped to the API key's environment.",
+        "operationId": "sdk_chat_api_v1_chat_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Memic API key",
+              "title": "X-Api-Key"
+            },
+            "description": "Memic API key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/init": {
+      "post": {
+        "tags": [
+          "API"
+        ],
+        "summary": "Sdk Init File Upload",
+        "description": "Initialize file upload and get a presigned URL.\n\nThe environment_slug on the request body is ignored \u2014 the environment\nis always determined by the API key.",
+        "operationId": "sdk_init_file_upload_api_v1_files_init_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Memic API key",
+              "title": "X-Api-Key"
+            },
+            "description": "Memic API key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileInitUploadRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileInitUploadResponseDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{file_id}/confirm": {
+      "post": {
+        "tags": [
+          "API"
+        ],
+        "summary": "Sdk Confirm File Upload",
+        "description": "Confirm that a file has been uploaded to the presigned URL.",
+        "operationId": "sdk_confirm_file_upload_api_v1_files__file_id__confirm_post",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Memic API key",
+              "title": "X-Api-Key"
+            },
+            "description": "Memic API key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileUploadResponseDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{file_id}/status": {
+      "get": {
+        "tags": [
+          "API"
+        ],
+        "summary": "Sdk Get File Status",
+        "description": "Get processing status for a file.",
+        "operationId": "sdk_get_file_status_api_v1_files__file_id__status_get",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Memic API key",
+              "title": "X-Api-Key"
+            },
+            "description": "Memic API key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileStatusResponseDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files": {
+      "get": {
+        "tags": [
+          "API"
+        ],
+        "summary": "Sdk List Files",
+        "description": "List files in the API key's environment.",
+        "operationId": "sdk_list_files_api_v1_files_get",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Memic API key",
+              "title": "X-Api-Key"
+            },
+            "description": "Memic API key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileListResponseDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{file_id}": {
+      "delete": {
+        "tags": [
+          "API"
+        ],
+        "summary": "Sdk Delete File",
+        "description": "Delete a file and all associated data.",
+        "operationId": "sdk_delete_file_api_v1_files__file_id__delete",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Memic API key",
+              "title": "X-Api-Key"
+            },
+            "description": "Memic API key"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prompts/{name}": {
+      "get": {
+        "tags": [
+          "Prompts"
+        ],
+        "summary": "Get the live version of a prompt by name",
+        "description": "Fetches the currently-live version of a prompt, identified by its unique name within the API key's environment. Returns the raw markdown body along with the variable names detected in it so the SDK can render it client-side. Returns 404 if no prompt with that name exists in this environment or if it has no live version.",
+        "operationId": "get_live_prompt_api_v1_prompts__name__get",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Memic API key",
+              "title": "X-Api-Key"
+            },
+            "description": "Memic API key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkPromptResponseDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AcceptInvitationRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Full name"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "title": "Password",
+            "description": "Password (min 8 characters)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "password"
+        ],
+        "title": "AcceptInvitationRequest",
+        "description": "Request body for accepting an invitation (new user)."
+      },
+      "ApiKeyCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Friendly name for the API key"
+          },
+          "expires_in_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 365.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires In Days",
+            "description": "Number of days until expiry (1-365)"
+          },
+          "rate_limit_per_day": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "minimum": 100.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Limit Per Day",
+            "description": "Daily request limit (100-100,000)",
+            "default": 1000
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "ApiKeyCreate",
+        "description": "Request body for creating an API key."
+      },
+      "ApiKeyCreateResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "api_key": {
+            "type": "string",
+            "title": "Api Key"
+          },
+          "key_prefix": {
+            "type": "string",
+            "title": "Key Prefix"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Organization Id"
+          },
+          "environment_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Id"
+          },
+          "rate_limit_per_day": {
+            "type": "integer",
+            "title": "Rate Limit Per Day"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "warning": {
+            "type": "string",
+            "title": "Warning",
+            "description": "Security warning about one-time display",
+            "default": "Save this API key securely. It will not be shown again."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "api_key",
+          "key_prefix",
+          "organization_id",
+          "rate_limit_per_day",
+          "expires_at",
+          "created_at"
+        ],
+        "title": "ApiKeyCreateResponse",
+        "description": "Response body for API key creation (includes full key - shown only once)."
+      },
+      "ApiKeyInfoResponse": {
+        "properties": {
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Organization Id"
+          },
+          "organization_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organization Name"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id"
+          },
+          "project_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Name"
+          },
+          "environment_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Id"
+          },
+          "environment_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Slug"
+          }
+        },
+        "type": "object",
+        "required": [
+          "organization_id"
+        ],
+        "title": "ApiKeyInfoResponse",
+        "description": "Response for API key info endpoint."
+      },
+      "ApiKeyResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "key_prefix": {
+            "type": "string",
+            "title": "Key Prefix"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Organization Id"
+          },
+          "environment_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Id"
+          },
+          "created_by_user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Created By User Id"
+          },
+          "rate_limit_per_day": {
+            "type": "integer",
+            "title": "Rate Limit Per Day"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "last_used_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Used At"
+          },
+          "usage_count": {
+            "type": "integer",
+            "title": "Usage Count"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "key_prefix",
+          "organization_id",
+          "created_by_user_id",
+          "rate_limit_per_day",
+          "expires_at",
+          "is_active",
+          "last_used_at",
+          "usage_count",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ApiKeyResponse",
+        "description": "Response body for API key information (without full key)."
+      },
+      "Body_upload_file_api_v1_projects__project_id__files_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_file_api_v1_projects__project_id__files_post"
+      },
+      "Body_upload_organization_logo_api_v1_organizations__org_id__logo_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_organization_logo_api_v1_organizations__org_id__logo_post"
+      },
+      "ChatRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Question",
+            "description": "User question"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id",
+            "description": "Optional project filter for semantic search"
+          },
+          "file_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Ids",
+            "description": "Optional file filter for semantic search"
+          },
+          "connector_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connector Id",
+            "description": "Optional connector ID for structured queries"
+          },
+          "force_route": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QueryRouteEnum"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Force a specific route (structured/semantic/hybrid)"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "description": "Number of chunks to retrieve",
+            "default": 5
+          },
+          "min_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Min Score",
+            "description": "Minimum similarity score",
+            "default": 0.2
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "ChatRequest",
+        "description": "Request for chat/answer generation with intelligent routing."
+      },
+      "ChatResponse": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "type": "array",
+            "title": "Citations",
+            "default": []
+          },
+          "total_chunks_used": {
+            "type": "integer",
+            "title": "Total Chunks Used",
+            "default": 0
+          },
+          "search_time_ms": {
+            "type": "number",
+            "title": "Search Time Ms"
+          },
+          "generation_time_ms": {
+            "type": "number",
+            "title": "Generation Time Ms"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "routing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RoutingInfo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the query was routed"
+          },
+          "results": {
+            "$ref": "#/components/schemas/SearchResults",
+            "description": "Search results (semantic and/or structured) - same structure as SearchResponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "answer",
+          "search_time_ms",
+          "generation_time_ms",
+          "model"
+        ],
+        "title": "ChatResponse",
+        "description": "Response with LLM-generated answer, citations, and routing info."
+      },
+      "Citation": {
+        "properties": {
+          "chunk_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Chunk Id"
+          },
+          "file_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "File Id"
+          },
+          "file_name": {
+            "type": "string",
+            "title": "File Name"
+          },
+          "chunk_index": {
+            "type": "integer",
+            "title": "Chunk Index"
+          },
+          "page_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Number"
+          },
+          "content_snippet": {
+            "type": "string",
+            "title": "Content Snippet"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id",
+            "description": "Project ID for fetching file"
+          },
+          "bounding_boxes": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bounding Boxes",
+            "description": "Bounding boxes for highlighting: {content_id: {page: [x1, y1, x3, y3]}}"
+          },
+          "blob_storage_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blob Storage Path",
+            "description": "Path to full chunk JSON in blob storage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunk_id",
+          "file_id",
+          "file_name",
+          "chunk_index",
+          "content_snippet",
+          "score"
+        ],
+        "title": "Citation",
+        "description": "Citation linking answer to source chunk."
+      },
+      "ColumnInfo": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Column name"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Column data type (e.g., varchar, integer, timestamp)"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Human-readable column description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "title": "ColumnInfo",
+        "description": "Column metadata for structured results."
+      },
+      "ConnectorListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ConnectorResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "ConnectorListResponse",
+        "description": "Response for listing connectors."
+      },
+      "ConnectorResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "connector_type": {
+            "type": "string",
+            "title": "Connector Type"
+          },
+          "org_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Org Id"
+          },
+          "created_by_user_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Created By User Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "last_tested_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Tested At"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "sql_config": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SQLConnectorInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "connector_type",
+          "org_id",
+          "created_by_user_id",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ConnectorResponse",
+        "description": "Response for a connector."
+      },
+      "CreateConnectorRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Connector name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Optional description"
+          },
+          "config": {
+            "$ref": "#/components/schemas/SQLConnectorConfig",
+            "description": "SQL connection configuration"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "config"
+        ],
+        "title": "CreateConnectorRequest",
+        "description": "Request to create a new database connector."
+      },
+      "DatabaseTypeEnum": {
+        "type": "string",
+        "enum": [
+          "postgresql",
+          "mysql"
+        ],
+        "title": "DatabaseTypeEnum",
+        "description": "Supported database types."
+      },
+      "DiscoverSchemaResponse": {
+        "properties": {
+          "connector_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Connector Id"
+          },
+          "tables": {
+            "items": {
+              "$ref": "#/components/schemas/DiscoveredTable"
+            },
+            "type": "array",
+            "title": "Tables"
+          },
+          "total_tables": {
+            "type": "integer",
+            "title": "Total Tables"
+          },
+          "discovered_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Discovered At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "connector_id",
+          "tables",
+          "total_tables",
+          "discovered_at"
+        ],
+        "title": "DiscoverSchemaResponse",
+        "description": "Response for schema discovery."
+      },
+      "DiscoveredColumn": {
+        "properties": {
+          "column_name": {
+            "type": "string",
+            "title": "Column Name"
+          },
+          "data_type": {
+            "type": "string",
+            "title": "Data Type"
+          },
+          "nullable": {
+            "type": "boolean",
+            "title": "Nullable",
+            "default": true
+          },
+          "default": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default"
+          }
+        },
+        "type": "object",
+        "required": [
+          "column_name",
+          "data_type"
+        ],
+        "title": "DiscoveredColumn",
+        "description": "A column discovered from the external database."
+      },
+      "DiscoveredTable": {
+        "properties": {
+          "schema_name": {
+            "type": "string",
+            "title": "Schema Name"
+          },
+          "table_name": {
+            "type": "string",
+            "title": "Table Name"
+          },
+          "primary_key_columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Primary Key Columns",
+            "default": []
+          },
+          "columns": {
+            "items": {
+              "$ref": "#/components/schemas/DiscoveredColumn"
+            },
+            "type": "array",
+            "title": "Columns"
+          }
+        },
+        "type": "object",
+        "required": [
+          "schema_name",
+          "table_name",
+          "columns"
+        ],
+        "title": "DiscoveredTable",
+        "description": "A table discovered from the external database."
+      },
+      "EmailVerificationRequest": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 6,
+            "minLength": 6,
+            "title": "Code",
+            "description": "One-time verification code from email"
+          },
+          "pending_authentication_token": {
+            "type": "string",
+            "title": "Pending Authentication Token",
+            "description": "Pending authentication token from email verification required response"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "pending_authentication_token"
+        ],
+        "title": "EmailVerificationRequest",
+        "description": "Request to verify email with OTP code."
+      },
+      "EnvFileBatchInitRequestDTO": {
+        "properties": {
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/EnvFileInitUploadRequestDTO"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Files",
+            "description": "List of files to initialize (1-10 files)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "files"
+        ],
+        "title": "EnvFileBatchInitRequestDTO",
+        "description": "Request DTO for batch file upload initialization in environment-scoped routes."
+      },
+      "EnvFileInitUploadRequestDTO": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Filename",
+            "description": "Original filename"
+          },
+          "size": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Size",
+            "description": "File size in bytes"
+          },
+          "mime_type": {
+            "type": "string",
+            "title": "Mime Type",
+            "description": "MIME type of the file"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata",
+            "description": "Optional metadata"
+          },
+          "reference_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Id",
+            "description": "Client-provided reference ID for linking with external systems"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id",
+            "description": "Target folder ID within the environment. If not provided, uses the default folder."
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "size",
+          "mime_type"
+        ],
+        "title": "EnvFileInitUploadRequestDTO",
+        "description": "Request DTO for initializing file upload in environment-scoped routes.\n\nNote: environment_slug is NOT included here - it comes from the URL path."
+      },
+      "EnvironmentListResponse": {
+        "properties": {
+          "environments": {
+            "items": {
+              "$ref": "#/components/schemas/EnvironmentResponse"
+            },
+            "type": "array",
+            "title": "Environments"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "environments",
+          "total"
+        ],
+        "title": "EnvironmentListResponse",
+        "description": "Response body for list of environments."
+      },
+      "EnvironmentResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "is_default": {
+            "type": "boolean",
+            "title": "Is Default"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "name",
+          "slug",
+          "is_default",
+          "is_active",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "EnvironmentResponse",
+        "description": "Response body for environment information."
+      },
+      "EvaluationCompareResponse": {
+        "properties": {
+          "run_a": {
+            "$ref": "#/components/schemas/EvaluationRunResponse"
+          },
+          "run_b": {
+            "$ref": "#/components/schemas/EvaluationRunResponse"
+          },
+          "improvements": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Improvements"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_a",
+          "run_b",
+          "improvements"
+        ],
+        "title": "EvaluationCompareResponse",
+        "description": "Response DTO for comparing two evaluation runs."
+      },
+      "EvaluationRunCreate": {
+        "properties": {
+          "run_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Run Name"
+          },
+          "dataset_version": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Dataset Version",
+            "default": "v1.0"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "default": 10
+          },
+          "min_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Min Score",
+            "default": 0.5
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_name"
+        ],
+        "title": "EvaluationRunCreate",
+        "description": "DTO for starting an evaluation run."
+      },
+      "EvaluationRunListResponse": {
+        "properties": {
+          "runs": {
+            "items": {
+              "$ref": "#/components/schemas/EvaluationRunResponse"
+            },
+            "type": "array",
+            "title": "Runs"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "runs",
+          "total"
+        ],
+        "title": "EvaluationRunListResponse",
+        "description": "Response DTO for listing evaluation runs."
+      },
+      "EvaluationRunResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "run_name": {
+            "type": "string",
+            "title": "Run Name"
+          },
+          "run_type": {
+            "type": "string",
+            "title": "Run Type"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "dataset_version": {
+            "type": "string",
+            "title": "Dataset Version"
+          },
+          "dataset_size": {
+            "type": "integer",
+            "title": "Dataset Size"
+          },
+          "pipeline_config": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Pipeline Config"
+          },
+          "total_queries": {
+            "type": "integer",
+            "title": "Total Queries"
+          },
+          "successful_queries": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Successful Queries"
+          },
+          "failed_queries": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failed Queries"
+          },
+          "avg_precision_at_1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Precision At 1"
+          },
+          "avg_precision_at_5": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Precision At 5"
+          },
+          "avg_precision_at_10": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Precision At 10"
+          },
+          "avg_recall_at_5": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Recall At 5"
+          },
+          "avg_recall_at_10": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Recall At 10"
+          },
+          "avg_f1_at_5": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg F1 At 5"
+          },
+          "avg_mrr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Mrr"
+          },
+          "avg_ndcg_at_5": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Ndcg At 5"
+          },
+          "avg_ndcg_at_10": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Ndcg At 10"
+          },
+          "hit_rate_at_5": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hit Rate At 5"
+          },
+          "metrics_by_language": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics By Language"
+          },
+          "metrics_by_category": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics By Category"
+          },
+          "avg_search_time_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Search Time Ms"
+          },
+          "p95_search_time_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95 Search Time Ms"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "execution_time_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Execution Time Seconds"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "run_name",
+          "run_type",
+          "description",
+          "dataset_version",
+          "dataset_size",
+          "pipeline_config",
+          "total_queries",
+          "successful_queries",
+          "failed_queries",
+          "avg_precision_at_1",
+          "avg_precision_at_5",
+          "avg_precision_at_10",
+          "avg_recall_at_5",
+          "avg_recall_at_10",
+          "avg_f1_at_5",
+          "avg_mrr",
+          "avg_ndcg_at_5",
+          "avg_ndcg_at_10",
+          "hit_rate_at_5",
+          "metrics_by_language",
+          "metrics_by_category",
+          "avg_search_time_ms",
+          "p95_search_time_ms",
+          "status",
+          "error_message",
+          "execution_time_seconds",
+          "started_at",
+          "completed_at"
+        ],
+        "title": "EvaluationRunResponse",
+        "description": "Response DTO for an evaluation run."
+      },
+      "FetchSampleValuesRequest": {
+        "properties": {
+          "table_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Table Name"
+          },
+          "schema_name": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Schema Name",
+            "default": "public"
+          },
+          "column_names": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Column Names",
+            "description": "Columns to fetch, or all if not specified"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 10
+          }
+        },
+        "type": "object",
+        "required": [
+          "table_name"
+        ],
+        "title": "FetchSampleValuesRequest",
+        "description": "Request to fetch sample values for columns."
+      },
+      "FetchSampleValuesResponse": {
+        "properties": {
+          "table_name": {
+            "type": "string",
+            "title": "Table Name"
+          },
+          "column_values": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Column Values"
+          }
+        },
+        "type": "object",
+        "required": [
+          "table_name",
+          "column_values"
+        ],
+        "title": "FetchSampleValuesResponse",
+        "description": "Response for sample values fetch."
+      },
+      "FewShotExample": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Question"
+          },
+          "sql": {
+            "type": "string",
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "Sql"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "sql"
+        ],
+        "title": "FewShotExample",
+        "description": "A few-shot example for Text2SQL."
+      },
+      "FileBatchInitRequestDTO": {
+        "properties": {
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/FileInitUploadRequestDTO"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Files",
+            "description": "List of files to initialize (1-10 files)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "files"
+        ],
+        "title": "FileBatchInitRequestDTO",
+        "description": "Request DTO for batch file upload initialization."
+      },
+      "FileBatchInitResponseDTO": {
+        "properties": {
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/FileInitUploadResponseDTO"
+            },
+            "type": "array",
+            "title": "Files",
+            "description": "List of initialized files with upload URLs"
+          },
+          "total_count": {
+            "type": "integer",
+            "title": "Total Count",
+            "description": "Total number of files initialized"
+          }
+        },
+        "type": "object",
+        "required": [
+          "files",
+          "total_count"
+        ],
+        "title": "FileBatchInitResponseDTO",
+        "description": "Response DTO for batch file upload initialization."
+      },
+      "FileBatchMoveRequestDTO": {
+        "properties": {
+          "file_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid4"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "File Ids",
+            "description": "List of file IDs to move"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id",
+            "description": "Target folder ID (null = move to default folder)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file_ids"
+        ],
+        "title": "FileBatchMoveRequestDTO",
+        "description": "Request DTO for batch moving files."
+      },
+      "FileBatchStatusItemDTO": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/FileStatus"
+          },
+          "total_chunks": {
+            "type": "integer",
+            "title": "Total Chunks"
+          },
+          "total_embeddings": {
+            "type": "integer",
+            "title": "Total Embeddings",
+            "default": 0
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "estimated_remaining_time_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Remaining Time Seconds"
+          },
+          "estimated_remaining_time_display": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Remaining Time Display"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "total_chunks"
+        ],
+        "title": "FileBatchStatusItemDTO",
+        "description": "Individual file status in batch response."
+      },
+      "FileBatchStatusResponseDTO": {
+        "properties": {
+          "statuses": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FileBatchStatusItemDTO"
+            },
+            "type": "object",
+            "title": "Statuses",
+            "description": "Map of file_id to status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "statuses"
+        ],
+        "title": "FileBatchStatusResponseDTO",
+        "description": "Response DTO for batch file status."
+      },
+      "FileChunkResultDTO": {
+        "properties": {
+          "chunk_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Chunk Id"
+          },
+          "file_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "File Id"
+          },
+          "file_name": {
+            "type": "string",
+            "title": "File Name"
+          },
+          "chunk_index": {
+            "type": "integer",
+            "title": "Chunk Index"
+          },
+          "chunk_text": {
+            "type": "string",
+            "title": "Chunk Text"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "chunk_metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunk Metadata"
+          },
+          "blob_storage_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blob Storage Path"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunk_id",
+          "file_id",
+          "file_name",
+          "chunk_index",
+          "chunk_text",
+          "score"
+        ],
+        "title": "FileChunkResultDTO",
+        "description": "Individual chunk result in search response."
+      },
+      "FileDetailResponseDTO": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "original_filename": {
+            "type": "string",
+            "title": "Original Filename"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "mime_type": {
+            "type": "string",
+            "title": "Mime Type"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Project Id"
+          },
+          "uploaded_by_user_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Uploaded By User Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/FileStatus"
+          },
+          "blob_storage_path": {
+            "type": "string",
+            "title": "Blob Storage Path"
+          },
+          "is_converted": {
+            "type": "boolean",
+            "title": "Is Converted"
+          },
+          "converted_file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Converted File Path"
+          },
+          "enriched_file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enriched File Path"
+          },
+          "total_chunks": {
+            "type": "integer",
+            "title": "Total Chunks"
+          },
+          "reference_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Id"
+          },
+          "environment_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Id"
+          },
+          "environment_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Slug"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "folder_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "metadata_records": {
+            "items": {
+              "$ref": "#/components/schemas/FileMetadataResponseDTO"
+            },
+            "type": "array",
+            "title": "Metadata Records",
+            "default": []
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "original_filename",
+          "size",
+          "mime_type",
+          "project_id",
+          "uploaded_by_user_id",
+          "status",
+          "blob_storage_path",
+          "is_converted",
+          "total_chunks",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "FileDetailResponseDTO",
+        "description": "Detailed file information with metadata."
+      },
+      "FileInitUploadRequestDTO": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Filename",
+            "description": "Original filename"
+          },
+          "size": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Size",
+            "description": "File size in bytes"
+          },
+          "mime_type": {
+            "type": "string",
+            "title": "Mime Type",
+            "description": "MIME type of the file"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata",
+            "description": "Optional metadata"
+          },
+          "reference_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Id",
+            "description": "Client-provided reference ID for linking with external systems (e.g., 'TG_G1_Math'). Stored in both database and Pinecone for lookup-based search filtering."
+          },
+          "environment_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Slug",
+            "description": "Target environment slug ('staging' or 'production'). Defaults to 'production'.",
+            "default": "production"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id",
+            "description": "Target folder ID within the environment. If not provided, uses the default folder."
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "size",
+          "mime_type"
+        ],
+        "title": "FileInitUploadRequestDTO",
+        "description": "Request DTO for initializing file upload (presigned URL approach)."
+      },
+      "FileInitUploadResponseDTO": {
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "File Id"
+          },
+          "upload_url": {
+            "type": "string",
+            "title": "Upload Url"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In",
+            "description": "URL expiry in seconds",
+            "default": 3600
+          }
+        },
+        "type": "object",
+        "required": [
+          "file_id",
+          "upload_url"
+        ],
+        "title": "FileInitUploadResponseDTO",
+        "description": "Response DTO for file upload initialization."
+      },
+      "FileListItemDTO": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "original_filename": {
+            "type": "string",
+            "title": "Original Filename"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "mime_type": {
+            "type": "string",
+            "title": "Mime Type"
+          },
+          "status": {
+            "$ref": "#/components/schemas/FileStatus"
+          },
+          "total_chunks": {
+            "type": "integer",
+            "title": "Total Chunks"
+          },
+          "total_embeddings": {
+            "type": "integer",
+            "title": "Total Embeddings",
+            "default": 0
+          },
+          "embedding_dimension": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Embedding Dimension"
+          },
+          "reference_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Id"
+          },
+          "environment_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Id"
+          },
+          "environment_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Slug"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "folder_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "file_metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Metadata"
+          },
+          "estimated_remaining_time_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Remaining Time Seconds"
+          },
+          "estimated_remaining_time_display": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Remaining Time Display"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "original_filename",
+          "size",
+          "mime_type",
+          "status",
+          "total_chunks",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "FileListItemDTO",
+        "description": "List item DTO for file listing."
+      },
+      "FileListResponseDTO": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FileListItemDTO"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size",
+          "total_pages"
+        ],
+        "title": "FileListResponseDTO",
+        "description": "Paginated response for file listing."
+      },
+      "FileMetadataRequestDTO": {
+        "properties": {
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata",
+            "description": "Custom metadata as key-value pairs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metadata"
+        ],
+        "title": "FileMetadataRequestDTO",
+        "description": "Request DTO for updating file metadata."
+      },
+      "FileMetadataResponseDTO": {
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "File Id"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file_id",
+          "metadata",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "FileMetadataResponseDTO",
+        "description": "Response DTO for file metadata."
+      },
+      "FileMoveRequestDTO": {
+        "properties": {
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id",
+            "description": "Target folder ID (null = move to default folder)"
+          }
+        },
+        "type": "object",
+        "title": "FileMoveRequestDTO",
+        "description": "Request DTO for moving a file to a different folder."
+      },
+      "FileRenameRequestDTO": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Name",
+            "description": "New display name for the file"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "FileRenameRequestDTO",
+        "description": "Request DTO for renaming a file."
+      },
+      "FileSearchRequestDTO": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Query",
+            "description": "Search query text"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "description": "Number of results to return",
+            "default": 10
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filters",
+            "description": "Optional metadata filters"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "FileSearchRequestDTO",
+        "description": "Request DTO for semantic search."
+      },
+      "FileSearchResultDTO": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/FileChunkResultDTO"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "total_results": {
+            "type": "integer",
+            "title": "Total Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query",
+          "results",
+          "total_results"
+        ],
+        "title": "FileSearchResultDTO",
+        "description": "Response DTO for semantic search."
+      },
+      "FileStatus": {
+        "type": "string",
+        "enum": [
+          "uploading",
+          "uploaded",
+          "upload_failed",
+          "conversion_started",
+          "conversion_complete",
+          "conversion_failed",
+          "parsing_started",
+          "parsing_complete",
+          "parsing_failed",
+          "chunking_started",
+          "chunking_complete",
+          "chunking_failed",
+          "embedding_started",
+          "embedding_complete",
+          "embedding_failed",
+          "ready"
+        ],
+        "title": "FileStatus",
+        "description": "Enum for file processing status."
+      },
+      "FileStatusResponseDTO": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "original_filename": {
+            "type": "string",
+            "title": "Original Filename"
+          },
+          "status": {
+            "$ref": "#/components/schemas/FileStatus"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Project Id"
+          },
+          "environment_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Id"
+          },
+          "environment_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Slug"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "folder_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Name"
+          },
+          "blob_storage_path": {
+            "type": "string",
+            "title": "Blob Storage Path"
+          },
+          "is_converted": {
+            "type": "boolean",
+            "title": "Is Converted"
+          },
+          "converted_file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Converted File Path"
+          },
+          "enriched_file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enriched File Path"
+          },
+          "total_chunks": {
+            "type": "integer",
+            "title": "Total Chunks"
+          },
+          "total_embeddings": {
+            "type": "integer",
+            "title": "Total Embeddings",
+            "default": 0
+          },
+          "embedding_dimension": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Embedding Dimension"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "conversion_started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversion Started At"
+          },
+          "conversion_completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversion Completed At"
+          },
+          "parsing_started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parsing Started At"
+          },
+          "parsing_completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parsing Completed At"
+          },
+          "chunking_started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunking Started At"
+          },
+          "chunking_completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunking Completed At"
+          },
+          "embedding_started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Embedding Started At"
+          },
+          "embedding_completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Embedding Completed At"
+          },
+          "conversion_duration_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversion Duration Seconds"
+          },
+          "parsing_duration_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parsing Duration Seconds"
+          },
+          "chunking_duration_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunking Duration Seconds"
+          },
+          "embedding_duration_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Embedding Duration Seconds"
+          },
+          "total_processing_duration_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Processing Duration Seconds"
+          },
+          "estimated_remaining_time_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Remaining Time Seconds"
+          },
+          "estimated_remaining_time_display": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Remaining Time Display"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "file_metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "original_filename",
+          "status",
+          "project_id",
+          "blob_storage_path",
+          "is_converted",
+          "total_chunks",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "FileStatusResponseDTO",
+        "description": "Detailed status response for file processing."
+      },
+      "FileUploadResponseDTO": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "original_filename": {
+            "type": "string",
+            "title": "Original Filename"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "mime_type": {
+            "type": "string",
+            "title": "Mime Type"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Project Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/FileStatus"
+          },
+          "blob_storage_path": {
+            "type": "string",
+            "title": "Blob Storage Path"
+          },
+          "reference_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Id"
+          },
+          "environment_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Id"
+          },
+          "environment_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Slug"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
+          },
+          "folder_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "original_filename",
+          "size",
+          "mime_type",
+          "project_id",
+          "status",
+          "blob_storage_path",
+          "created_at"
+        ],
+        "title": "FileUploadResponseDTO",
+        "description": "Response DTO for file upload."
+      },
+      "FolderBreadcrumb": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "path"
+        ],
+        "title": "FolderBreadcrumb",
+        "description": "Breadcrumb item for folder navigation."
+      },
+      "FolderCascadeDeleteResponse": {
+        "properties": {
+          "deleted_folder_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Deleted Folder Id"
+          },
+          "deleted_folder_name": {
+            "type": "string",
+            "title": "Deleted Folder Name"
+          },
+          "files_deleted": {
+            "type": "integer",
+            "title": "Files Deleted"
+          },
+          "subfolders_deleted": {
+            "type": "integer",
+            "title": "Subfolders Deleted"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deleted_folder_id",
+          "deleted_folder_name",
+          "files_deleted",
+          "subfolders_deleted",
+          "message"
+        ],
+        "title": "FolderCascadeDeleteResponse",
+        "description": "Response body for cascade delete operation."
+      },
+      "FolderContentsResponse": {
+        "properties": {
+          "folder": {
+            "$ref": "#/components/schemas/FolderResponse"
+          },
+          "subfolders": {
+            "items": {
+              "$ref": "#/components/schemas/FolderResponse"
+            },
+            "type": "array",
+            "title": "Subfolders"
+          },
+          "files": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Files"
+          },
+          "breadcrumbs": {
+            "items": {
+              "$ref": "#/components/schemas/FolderBreadcrumb"
+            },
+            "type": "array",
+            "title": "Breadcrumbs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "folder",
+          "subfolders",
+          "files",
+          "breadcrumbs"
+        ],
+        "title": "FolderContentsResponse",
+        "description": "Response body for folder contents (subfolders + files + breadcrumbs)."
+      },
+      "FolderCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Folder name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Folder description"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug",
+            "description": "URL-friendly slug (auto-generated if not provided)"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id",
+            "description": "Parent folder ID for nesting"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "FolderCreate",
+        "description": "Request body for creating a folder."
+      },
+      "FolderDeletePreviewResponse": {
+        "properties": {
+          "folder_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Folder Id"
+          },
+          "folder_name": {
+            "type": "string",
+            "title": "Folder Name"
+          },
+          "total_files": {
+            "type": "integer",
+            "title": "Total Files"
+          },
+          "total_subfolders": {
+            "type": "integer",
+            "title": "Total Subfolders"
+          },
+          "total_size_bytes": {
+            "type": "integer",
+            "title": "Total Size Bytes"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "folder_id",
+          "folder_name",
+          "total_files",
+          "total_subfolders",
+          "total_size_bytes",
+          "message"
+        ],
+        "title": "FolderDeletePreviewResponse",
+        "description": "Preview of cascade delete impact."
+      },
+      "FolderListResponse": {
+        "properties": {
+          "folders": {
+            "items": {
+              "$ref": "#/components/schemas/FolderResponse"
+            },
+            "type": "array",
+            "title": "Folders"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "folders",
+          "total"
+        ],
+        "title": "FolderListResponse",
+        "description": "Response body for list of folders."
+      },
+      "FolderMoveRequest": {
+        "properties": {
+          "new_parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Parent Id",
+            "description": "New parent folder ID (null = move to root)"
+          }
+        },
+        "type": "object",
+        "title": "FolderMoveRequest",
+        "description": "Request body for moving a folder to a new parent."
+      },
+      "FolderResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "environment_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Environment Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "is_default": {
+            "type": "boolean",
+            "title": "Is Default"
+          },
+          "created_by_user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Created By User Id"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path",
+            "default": ""
+          },
+          "depth": {
+            "type": "integer",
+            "title": "Depth",
+            "default": 0
+          },
+          "children_count": {
+            "type": "integer",
+            "title": "Children Count",
+            "default": 0
+          },
+          "files_count": {
+            "type": "integer",
+            "title": "Files Count",
+            "default": 0
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "environment_id",
+          "name",
+          "slug",
+          "description",
+          "is_default",
+          "created_by_user_id",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "FolderResponse",
+        "description": "Response body for folder information."
+      },
+      "FolderTreeNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "is_default": {
+            "type": "boolean",
+            "title": "Is Default",
+            "default": false
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path",
+            "default": ""
+          },
+          "depth": {
+            "type": "integer",
+            "title": "Depth",
+            "default": 0
+          },
+          "children_count": {
+            "type": "integer",
+            "title": "Children Count",
+            "default": 0
+          },
+          "files_count": {
+            "type": "integer",
+            "title": "Files Count",
+            "default": 0
+          },
+          "children": {
+            "items": {
+              "$ref": "#/components/schemas/FolderTreeNode"
+            },
+            "type": "array",
+            "title": "Children",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "slug"
+        ],
+        "title": "FolderTreeNode",
+        "description": "Recursive tree node for folder hierarchy."
+      },
+      "FolderTreeResponse": {
+        "properties": {
+          "tree": {
+            "items": {
+              "$ref": "#/components/schemas/FolderTreeNode"
+            },
+            "type": "array",
+            "title": "Tree"
+          },
+          "total_folders": {
+            "type": "integer",
+            "title": "Total Folders"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tree",
+          "total_folders"
+        ],
+        "title": "FolderTreeResponse",
+        "description": "Response body for folder tree."
+      },
+      "FolderUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Folder name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Folder description"
+          }
+        },
+        "type": "object",
+        "title": "FolderUpdate",
+        "description": "Request body for updating a folder."
+      },
+      "FolderUploadCreatedFolder": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "depth": {
+            "type": "integer",
+            "title": "Depth"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "path",
+          "depth"
+        ],
+        "title": "FolderUploadCreatedFolder",
+        "description": "Info about a folder created during bulk upload."
+      },
+      "FolderUploadFileItem": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path",
+            "description": "Relative folder path (e.g., 'docs/legal')"
+          },
+          "filename": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Filename",
+            "description": "Filename"
+          },
+          "size": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Size",
+            "description": "File size in bytes"
+          },
+          "mime_type": {
+            "type": "string",
+            "title": "Mime Type",
+            "description": "MIME type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path",
+          "filename",
+          "size",
+          "mime_type"
+        ],
+        "title": "FolderUploadFileItem",
+        "description": "Single file item in a folder upload request."
+      },
+      "FolderUploadRequest": {
+        "properties": {
+          "structure": {
+            "items": {
+              "$ref": "#/components/schemas/FolderUploadFileItem"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Structure",
+            "description": "List of files with their folder paths"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id",
+            "description": "Parent folder to upload into"
+          }
+        },
+        "type": "object",
+        "required": [
+          "structure"
+        ],
+        "title": "FolderUploadRequest",
+        "description": "Request body for bulk folder upload (create folders + init file uploads)."
+      },
+      "FolderUploadResponse": {
+        "properties": {
+          "created_folders": {
+            "items": {
+              "$ref": "#/components/schemas/FolderUploadCreatedFolder"
+            },
+            "type": "array",
+            "title": "Created Folders"
+          },
+          "file_uploads": {
+            "items": {},
+            "type": "array",
+            "title": "File Uploads"
+          },
+          "total_folders_created": {
+            "type": "integer",
+            "title": "Total Folders Created"
+          },
+          "total_files_initialized": {
+            "type": "integer",
+            "title": "Total Files Initialized"
+          }
+        },
+        "type": "object",
+        "required": [
+          "created_folders",
+          "file_uploads",
+          "total_folders_created",
+          "total_files_initialized"
+        ],
+        "title": "FolderUploadResponse",
+        "description": "Response body for bulk folder upload."
+      },
+      "GenerateSchemaRequest": {
+        "properties": {
+          "selected_tables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Selected Tables",
+            "description": "List of table names to generate context for"
+          },
+          "include_sample_values": {
+            "type": "boolean",
+            "title": "Include Sample Values",
+            "description": "Whether to fetch sample values for better generation",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "selected_tables"
+        ],
+        "title": "GenerateSchemaRequest",
+        "description": "Request to auto-generate schema context using LLM."
+      },
+      "GenerateSchemaResponse": {
+        "properties": {
+          "connector_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Connector Id"
+          },
+          "tables": {
+            "items": {
+              "$ref": "#/components/schemas/GeneratedTableContext"
+            },
+            "type": "array",
+            "title": "Tables"
+          },
+          "relationships": {
+            "items": {
+              "$ref": "#/components/schemas/GeneratedRelationship"
+            },
+            "type": "array",
+            "title": "Relationships",
+            "default": []
+          },
+          "few_shot_examples": {
+            "items": {
+              "$ref": "#/components/schemas/FewShotExample"
+            },
+            "type": "array",
+            "title": "Few Shot Examples",
+            "default": []
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "connector_id",
+          "tables",
+          "generated_at"
+        ],
+        "title": "GenerateSchemaResponse",
+        "description": "Response from LLM schema generation."
+      },
+      "GeneratedColumnContext": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "sample_values": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Values"
+          },
+          "foreign_key_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foreign Key Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "title": "GeneratedColumnContext",
+        "description": "Generated column context from LLM."
+      },
+      "GeneratedRelationship": {
+        "properties": {
+          "from_column": {
+            "type": "string",
+            "title": "From Column",
+            "description": "Format: table_name.column_name"
+          },
+          "to_column": {
+            "type": "string",
+            "title": "To Column",
+            "description": "Format: table_name.column_name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "from_column",
+          "to_column"
+        ],
+        "title": "GeneratedRelationship",
+        "description": "Inferred relationship between tables."
+      },
+      "GeneratedTableContext": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "schema_name": {
+            "type": "string",
+            "title": "Schema Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "primary_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Key"
+          },
+          "columns": {
+            "items": {
+              "$ref": "#/components/schemas/GeneratedColumnContext"
+            },
+            "type": "array",
+            "title": "Columns"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "schema_name",
+          "description",
+          "columns"
+        ],
+        "title": "GeneratedTableContext",
+        "description": "Generated table context from LLM."
+      },
+      "GoldenDatasetCreate": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Version",
+            "default": "v1.0"
+          },
+          "test_cases": {
+            "items": {
+              "$ref": "#/components/schemas/GoldenTestCaseCreate"
+            },
+            "type": "array",
+            "title": "Test Cases"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_cases"
+        ],
+        "title": "GoldenDatasetCreate",
+        "description": "DTO for creating a golden dataset."
+      },
+      "GoldenDatasetImport": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Version",
+            "default": "v1.0"
+          },
+          "test_cases": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Test Cases"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_cases"
+        ],
+        "title": "GoldenDatasetImport",
+        "description": "DTO for importing golden dataset from JSON."
+      },
+      "GoldenDatasetListResponse": {
+        "properties": {
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/GoldenDatasetResponse"
+            },
+            "type": "array",
+            "title": "Versions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "versions"
+        ],
+        "title": "GoldenDatasetListResponse",
+        "description": "Response DTO for listing golden datasets."
+      },
+      "GoldenDatasetResponse": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "total_test_cases": {
+            "type": "integer",
+            "title": "Total Test Cases"
+          },
+          "active_test_cases": {
+            "type": "integer",
+            "title": "Active Test Cases"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Languages"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "total_test_cases",
+          "active_test_cases",
+          "languages",
+          "categories",
+          "project_id"
+        ],
+        "title": "GoldenDatasetResponse",
+        "description": "Response DTO for golden dataset summary."
+      },
+      "GoldenTestCaseCreate": {
+        "properties": {
+          "test_case_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Test Case Id"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Query"
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Language",
+            "default": "en"
+          },
+          "relevant_chunk_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relevant Chunk Ids"
+          },
+          "relevant_file_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relevant File Ids"
+          },
+          "expected_rank": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Rank"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "difficulty": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(easy|medium|hard)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Difficulty"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_case_id",
+          "query",
+          "relevant_chunk_ids"
+        ],
+        "title": "GoldenTestCaseCreate",
+        "description": "DTO for creating a single test case."
+      },
+      "GoldenTestCaseResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "test_case_id": {
+            "type": "string",
+            "title": "Test Case Id"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "relevant_chunk_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relevant Chunk Ids"
+          },
+          "relevant_file_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relevant File Ids"
+          },
+          "expected_rank": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Rank"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "difficulty": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Difficulty"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "validation_status": {
+            "type": "string",
+            "title": "Validation Status"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "test_case_id",
+          "query",
+          "language",
+          "relevant_chunk_ids",
+          "relevant_file_ids",
+          "expected_rank",
+          "category",
+          "difficulty",
+          "tags",
+          "is_active",
+          "validation_status",
+          "created_at"
+        ],
+        "title": "GoldenTestCaseResponse",
+        "description": "Response DTO for a single test case."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponseDTO": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "database": {
+            "type": "string",
+            "title": "Database"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "timestamp",
+          "database",
+          "version"
+        ],
+        "title": "HealthResponseDTO",
+        "description": "Health check response schema."
+      },
+      "InvitationAcceptResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Organization Id"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "organization_id",
+          "message"
+        ],
+        "title": "InvitationAcceptResponse",
+        "description": "Response body for invitation acceptance."
+      },
+      "InvitationCreate": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email",
+            "description": "Email address to invite"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role",
+            "description": "Role: owner, admin, or member",
+            "default": "member"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "InvitationCreate",
+        "description": "Request body for creating an invitation."
+      },
+      "InvitationDetailsResponse": {
+        "properties": {
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Organization Id"
+          },
+          "organization_name": {
+            "type": "string",
+            "title": "Organization Name"
+          },
+          "inviter_name": {
+            "type": "string",
+            "title": "Inviter Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "organization_id",
+          "organization_name",
+          "inviter_name",
+          "role",
+          "email",
+          "expires_at"
+        ],
+        "title": "InvitationDetailsResponse",
+        "description": "Response body for public invitation details (token validation)."
+      },
+      "InvitationListResponse": {
+        "properties": {
+          "invitations": {
+            "items": {
+              "$ref": "#/components/schemas/InvitationResponse"
+            },
+            "type": "array",
+            "title": "Invitations"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "invitations",
+          "total"
+        ],
+        "title": "InvitationListResponse",
+        "description": "Response body for list of invitations."
+      },
+      "InvitationResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Organization Id"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "token_prefix": {
+            "type": "string",
+            "title": "Token Prefix"
+          },
+          "invited_by_user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Invited By User Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "accepted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "organization_id",
+          "email",
+          "role",
+          "status",
+          "token_prefix",
+          "invited_by_user_id",
+          "created_at",
+          "expires_at"
+        ],
+        "title": "InvitationResponse",
+        "description": "Response body for invitation information."
+      },
+      "LoginRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email",
+            "description": "User email address"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password",
+            "description": "User password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginRequest",
+        "description": "Request body for user login."
+      },
+      "MemberAdd": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email",
+            "description": "Email of user to add"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "admin",
+              "member"
+            ],
+            "title": "Role",
+            "description": "User role in organization",
+            "default": "member"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "MemberAdd",
+        "description": "Request body for adding a member to an organization."
+      },
+      "MemberResponse": {
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "User Id"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "joined_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Joined At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id",
+          "email",
+          "name",
+          "role",
+          "joined_at"
+        ],
+        "title": "MemberResponse",
+        "description": "Response body for member information."
+      },
+      "MemberUpdate": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "admin",
+              "member"
+            ],
+            "title": "Role",
+            "description": "New role for the member"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "title": "MemberUpdate",
+        "description": "Request body for updating a member's role."
+      },
+      "MetadataFilters": {
+        "properties": {
+          "reference_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Id",
+            "description": "Client-provided file reference ID (matches file.reference_id)"
+          },
+          "reference_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Ids",
+            "description": "Multiple reference IDs to match (OR logic)"
+          },
+          "page_number": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Number",
+            "description": "Exact page number match"
+          },
+          "page_numbers": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Numbers",
+            "description": "Match any of these page numbers (OR logic)"
+          },
+          "page_range": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PageRangeFilter"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Page number range filter (inclusive)"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category",
+            "description": "Exact category match"
+          },
+          "document_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Type",
+            "description": "Exact document type match"
+          }
+        },
+        "type": "object",
+        "title": "MetadataFilters",
+        "description": "Type-safe metadata filters for vector search.\n\nUsed for lookup-based search where SQL query returns filter values\n(e.g., reference_id, page_number) that are then applied to vector search.\n\nExample usage:\n    # Filter by reference_id (from SQL: file_ref = 'TG_G1_Math')\n    {\"reference_id\": \"TG_G1_Math\"}\n\n    # Filter by reference_id + exact page\n    {\"reference_id\": \"TG_G1_Math\", \"page_number\": 40}\n\n    # Filter by reference_id + multiple pages\n    {\"reference_id\": \"TG_G1_Math\", \"page_numbers\": [40, 41, 42]}\n\n    # Filter by reference_id + page range\n    {\"reference_id\": \"TG_G1_Math\", \"page_range\": {\"gte\": 40, \"lte\": 50}}"
+      },
+      "OAuthCallbackRequest": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Authorization code from OAuth provider"
+          },
+          "state": {
+            "type": "string",
+            "title": "State",
+            "description": "CSRF state token (must match the one from initiation)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "state"
+        ],
+        "title": "OAuthCallbackRequest",
+        "description": "Request body for OAuth callback."
+      },
+      "OAuthInitiateResponse": {
+        "properties": {
+          "authorization_url": {
+            "type": "string",
+            "title": "Authorization Url",
+            "description": "OAuth authorization URL to redirect user to"
+          },
+          "state": {
+            "type": "string",
+            "title": "State",
+            "description": "CSRF state token (frontend should store and send back in callback)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "authorization_url",
+          "state"
+        ],
+        "title": "OAuthInitiateResponse",
+        "description": "Response from OAuth authorization initiation."
+      },
+      "OrganizationCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Organization name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "OrganizationCreate",
+        "description": "Request body for creating an organization."
+      },
+      "OrganizationListResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role",
+          "created_at"
+        ],
+        "title": "OrganizationListResponse",
+        "description": "Response body for list of organizations with user role."
+      },
+      "OrganizationResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
+          },
+          "created_by_user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Created By User Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "created_by_user_id",
+          "created_at",
+          "updated_at",
+          "role"
+        ],
+        "title": "OrganizationResponse",
+        "description": "Response body for organization information."
+      },
+      "OrganizationUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Organization name"
+          }
+        },
+        "type": "object",
+        "title": "OrganizationUpdate",
+        "description": "Request body for updating an organization."
+      },
+      "PageRangeFilter": {
+        "properties": {
+          "gte": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gte",
+            "description": "Page number greater than or equal to"
+          },
+          "lte": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lte",
+            "description": "Page number less than or equal to"
+          }
+        },
+        "type": "object",
+        "title": "PageRangeFilter",
+        "description": "Filter pages by range (inclusive)."
+      },
+      "ProjectCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Project name (e.g., dev, prod, uat)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "ProjectCreate",
+        "description": "Request body for creating a project."
+      },
+      "ProjectResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Organization Id"
+          },
+          "created_by_user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Created By User Id"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "organization_id",
+          "created_by_user_id",
+          "is_active",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ProjectResponse",
+        "description": "Response body for project information."
+      },
+      "ProjectUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Project name"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active",
+            "description": "Project active status"
+          }
+        },
+        "type": "object",
+        "title": "ProjectUpdate",
+        "description": "Request body for updating a project."
+      },
+      "PromptCreateRequestDTO": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Prompt name, unique within this environment"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Optional short description"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body",
+            "description": "Optional markdown body. If omitted, the prompt is created with no versions; the first saved version becomes live."
+          },
+          "change_note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Note",
+            "description": "Optional note for this version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "PromptCreateRequestDTO",
+        "description": "Create a new prompt.\n\nIf ``body`` is provided, version 1 is created and auto-promoted to live.\nIf omitted, the prompt starts with no versions \u2014 the dashboard editor\nthen creates v1 via the normal \"Save as new version\" flow, and since\nthere's no existing live version, that first save is auto-promoted."
+      },
+      "PromptListItemDTO": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "live_version_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Live Version Number"
+          },
+          "live_version_updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Live Version Updated At"
+          },
+          "variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Variables"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "PromptListItemDTO",
+        "description": "Lighter shape for list views."
+      },
+      "PromptListResponseDTO": {
+        "properties": {
+          "prompts": {
+            "items": {
+              "$ref": "#/components/schemas/PromptListItemDTO"
+            },
+            "type": "array",
+            "title": "Prompts"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prompts",
+          "total"
+        ],
+        "title": "PromptListResponseDTO",
+        "description": "Paginated list of prompts."
+      },
+      "PromptRenderRequestDTO": {
+        "properties": {
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Body",
+            "description": "Body to render"
+          },
+          "values": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Values",
+            "description": "Variable name \u2192 value mapping"
+          },
+          "strict": {
+            "type": "boolean",
+            "title": "Strict",
+            "description": "If true, raise on missing variables; otherwise leave them in place",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "body"
+        ],
+        "title": "PromptRenderRequestDTO",
+        "description": "Render a prompt body with a dict of variable values (for Test panel)."
+      },
+      "PromptRenderResponseDTO": {
+        "properties": {
+          "rendered": {
+            "type": "string",
+            "title": "Rendered"
+          },
+          "missing_variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Variables"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rendered"
+        ],
+        "title": "PromptRenderResponseDTO",
+        "description": "Result of rendering a prompt body with variable values."
+      },
+      "PromptResponseDTO": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Id"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Organization Id"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Project Id"
+          },
+          "environment_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Environment Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "created_by_user_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Created By User Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "live_version": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PromptVersionResponseDTO"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "organization_id",
+          "project_id",
+          "environment_id",
+          "name",
+          "created_by_user_id",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "PromptResponseDTO",
+        "description": "Prompt metadata + its live version inline."
+      },
+      "PromptUpdateRequestDTO": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "title": "PromptUpdateRequestDTO",
+        "description": "Patch the prompt's metadata (name, description). Not the body."
+      },
+      "PromptVersionCreateRequestDTO": {
+        "properties": {
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Body"
+          },
+          "change_note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "body"
+        ],
+        "title": "PromptVersionCreateRequestDTO",
+        "description": "Create a new draft version for an existing prompt."
+      },
+      "PromptVersionListResponseDTO": {
+        "properties": {
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/PromptVersionSummaryDTO"
+            },
+            "type": "array",
+            "title": "Versions"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "versions",
+          "total"
+        ],
+        "title": "PromptVersionListResponseDTO",
+        "description": "All versions for a prompt, newest first."
+      },
+      "PromptVersionResponseDTO": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Id"
+          },
+          "prompt_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Prompt Id"
+          },
+          "version_number": {
+            "type": "integer",
+            "title": "Version Number"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Variables"
+          },
+          "change_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Note"
+          },
+          "is_live": {
+            "type": "boolean",
+            "title": "Is Live"
+          },
+          "created_by_user_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Created By User Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "prompt_id",
+          "version_number",
+          "body",
+          "is_live",
+          "created_by_user_id",
+          "created_at"
+        ],
+        "title": "PromptVersionResponseDTO",
+        "description": "A single prompt version."
+      },
+      "PromptVersionSummaryDTO": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Id"
+          },
+          "version_number": {
+            "type": "integer",
+            "title": "Version Number"
+          },
+          "change_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Note"
+          },
+          "is_live": {
+            "type": "boolean",
+            "title": "Is Live"
+          },
+          "created_by_user_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Created By User Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "version_number",
+          "is_live",
+          "created_by_user_id",
+          "created_at"
+        ],
+        "title": "PromptVersionSummaryDTO",
+        "description": "Lighter version shape for list views (no body, no variables)."
+      },
+      "QueryRouteEnum": {
+        "type": "string",
+        "enum": [
+          "structured",
+          "semantic",
+          "hybrid"
+        ],
+        "title": "QueryRouteEnum",
+        "description": "Query routing options."
+      },
+      "RoutingInfo": {
+        "properties": {
+          "route": {
+            "type": "string",
+            "title": "Route",
+            "description": "Route used: structured, semantic, or hybrid"
+          },
+          "reasoning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reasoning",
+            "description": "Why this route was chosen"
+          },
+          "connector_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connector Id",
+            "description": "Connector used for structured query"
+          },
+          "connector_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connector Name",
+            "description": "Name of connector used"
+          },
+          "sql_generated": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sql Generated",
+            "description": "SQL query generated (if structured)"
+          },
+          "sql_explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sql Explanation",
+            "description": "Explanation of SQL query"
+          }
+        },
+        "type": "object",
+        "required": [
+          "route"
+        ],
+        "title": "RoutingInfo",
+        "description": "Information about how the query was routed."
+      },
+      "SQLConnectorConfig": {
+        "properties": {
+          "database_type": {
+            "$ref": "#/components/schemas/DatabaseTypeEnum",
+            "description": "Database type"
+          },
+          "host": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Host",
+            "description": "Database host"
+          },
+          "port": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Port",
+            "description": "Database port"
+          },
+          "database_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Database Name",
+            "description": "Database name"
+          },
+          "username": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Username",
+            "description": "Database username"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Password",
+            "description": "Database password (will be encrypted)"
+          },
+          "use_ssl": {
+            "type": "boolean",
+            "title": "Use Ssl",
+            "description": "Use SSL connection",
+            "default": false
+          },
+          "ssl_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ssl Mode",
+            "description": "SSL mode (disable, allow, prefer, require, verify-ca, verify-full)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "database_type",
+          "host",
+          "port",
+          "database_name",
+          "username",
+          "password"
+        ],
+        "title": "SQLConnectorConfig",
+        "description": "SQL-specific configuration for creating a connector."
+      },
+      "SQLConnectorInfo": {
+        "properties": {
+          "database_type": {
+            "type": "string",
+            "title": "Database Type"
+          },
+          "host": {
+            "type": "string",
+            "title": "Host"
+          },
+          "port": {
+            "type": "integer",
+            "title": "Port"
+          },
+          "database_name": {
+            "type": "string",
+            "title": "Database Name"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "use_ssl": {
+            "type": "boolean",
+            "title": "Use Ssl"
+          },
+          "ssl_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ssl Mode"
+          }
+        },
+        "type": "object",
+        "required": [
+          "database_type",
+          "host",
+          "port",
+          "database_name",
+          "username",
+          "use_ssl"
+        ],
+        "title": "SQLConnectorInfo",
+        "description": "SQL-specific info in connector response."
+      },
+      "SchemaColumnContext": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "sample_values": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Values"
+          },
+          "foreign_key_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foreign Key Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "title": "SchemaColumnContext",
+        "description": "Column context for Text2SQL prompt."
+      },
+      "SchemaColumnUpdate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Type"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "sample_values": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Values"
+          },
+          "foreign_key_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 510
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foreign Key Ref",
+            "description": "Format: table_name.column_name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "title": "SchemaColumnUpdate",
+        "description": "Column context for schema update."
+      },
+      "SchemaContextResponse": {
+        "properties": {
+          "connector_id": {
+            "type": "string",
+            "format": "uuid4",
+            "title": "Connector Id"
+          },
+          "connector_name": {
+            "type": "string",
+            "title": "Connector Name"
+          },
+          "database_type": {
+            "type": "string",
+            "title": "Database Type"
+          },
+          "tables": {
+            "items": {
+              "$ref": "#/components/schemas/SchemaTableContext"
+            },
+            "type": "array",
+            "title": "Tables"
+          },
+          "few_shot_examples": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Few Shot Examples"
+          },
+          "schema_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "connector_id",
+          "connector_name",
+          "database_type",
+          "tables"
+        ],
+        "title": "SchemaContextResponse",
+        "description": "Response for getting schema context."
+      },
+      "SchemaRelationship": {
+        "properties": {
+          "from_column": {
+            "type": "string",
+            "title": "From Column",
+            "description": "Format: table_name.column_name"
+          },
+          "to_column": {
+            "type": "string",
+            "title": "To Column",
+            "description": "Format: table_name.column_name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "from_column",
+          "to_column"
+        ],
+        "title": "SchemaRelationship",
+        "description": "Relationship between tables."
+      },
+      "SchemaTableContext": {
+        "properties": {
+          "schema_name": {
+            "type": "string",
+            "title": "Schema Name"
+          },
+          "table_name": {
+            "type": "string",
+            "title": "Table Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "primary_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Key"
+          },
+          "columns": {
+            "items": {
+              "$ref": "#/components/schemas/SchemaColumnContext"
+            },
+            "type": "array",
+            "title": "Columns"
+          }
+        },
+        "type": "object",
+        "required": [
+          "schema_name",
+          "table_name",
+          "columns"
+        ],
+        "title": "SchemaTableContext",
+        "description": "Table context for Text2SQL prompt."
+      },
+      "SchemaTableUpdate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "schema_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Name",
+            "default": "public"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "primary_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Key"
+          },
+          "columns": {
+            "items": {
+              "$ref": "#/components/schemas/SchemaColumnUpdate"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Columns"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "columns"
+        ],
+        "title": "SchemaTableUpdate",
+        "description": "Table context for schema update."
+      },
+      "SdkPromptResponseDTO": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "variables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Variables"
+          },
+          "version_number": {
+            "type": "integer",
+            "title": "Version Number"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "body",
+          "version_number",
+          "updated_at"
+        ],
+        "title": "SdkPromptResponseDTO",
+        "description": "Wire shape returned by GET /sdk/prompts/{name}."
+      },
+      "SearchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Query",
+            "description": "The search query text",
+            "examples": [
+              "What are the key findings in the cybersecurity report?"
+            ]
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id",
+            "description": "Optional project ID to limit search scope"
+          },
+          "file_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Ids",
+            "description": "Optional list of file IDs to limit search scope"
+          },
+          "environment_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Slug",
+            "description": "Optional environment slug to filter search ('staging' or 'production')"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "description": "Number of results to return (max 50)",
+            "default": 10
+          },
+          "min_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Min Score",
+            "description": "Minimum similarity score threshold (0.0 to 1.0)",
+            "default": 0.7
+          },
+          "include_metadata": {
+            "type": "boolean",
+            "title": "Include Metadata",
+            "description": "Whether to include file and chunk metadata in results",
+            "default": true
+          },
+          "connector_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connector Id",
+            "description": "Optional: Force query to use a specific connector"
+          },
+          "force_route": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QueryRouteEnum"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional: Force query routing (structured, semantic, or hybrid)"
+          },
+          "metadata_filters": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MetadataFilters"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Metadata filters for vector search (reference_id, page_number, etc.). Used in lookup-based search where SQL returns filter values."
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "SearchRequest",
+        "description": "Request model for semantic search."
+      },
+      "SearchResponse": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query",
+            "description": "Original search query"
+          },
+          "results": {
+            "$ref": "#/components/schemas/SearchResults",
+            "description": "All search results by type"
+          },
+          "total_results": {
+            "type": "integer",
+            "title": "Total Results",
+            "description": "Total number of results returned"
+          },
+          "routing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RoutingInfo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Query routing information"
+          },
+          "search_time_ms": {
+            "type": "number",
+            "title": "Search Time Ms",
+            "description": "Search execution time in milliseconds"
+          },
+          "namespace": {
+            "type": "string",
+            "title": "Namespace",
+            "description": "Organization namespace used for search"
+          },
+          "filters_applied": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Filters Applied",
+            "description": "Filters applied to the search"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query",
+          "total_results",
+          "search_time_ms",
+          "namespace",
+          "filters_applied"
+        ],
+        "title": "SearchResponse",
+        "description": "Response model for semantic search.",
+        "example": {
+          "filters_applied": {
+            "project_id": "d1710969-5973-4cf1-8c4e-3264158e765f"
+          },
+          "namespace": "8e9fd1e0-e355-4394-9878-b59ec0fffcfd",
+          "query": "quarterly revenue",
+          "results": {
+            "semantic": [
+              {
+                "category": "Security",
+                "chunk_id": "123e4567-e89b-12d3-a456-426614174000",
+                "chunk_index": 5,
+                "content": "The cybersecurity landscape shows increasing threats...",
+                "file_id": "123e4567-e89b-12d3-a456-426614174001",
+                "file_name": "Cyber_Report_2024.pdf",
+                "mime_type": "application/pdf",
+                "page_number": 3,
+                "score": 0.92,
+                "tags": [
+                  "cybersecurity",
+                  "report"
+                ],
+                "token_count": 256
+              }
+            ],
+            "structured": {
+              "columns": [
+                {
+                  "description": "Customer name",
+                  "name": "customer",
+                  "type": "varchar"
+                },
+                {
+                  "name": "revenue",
+                  "type": "integer"
+                }
+              ],
+              "rows": [
+                {
+                  "customer": "Acme",
+                  "revenue": 50000
+                },
+                {
+                  "customer": "Beta",
+                  "revenue": 75000
+                }
+              ]
+            }
+          },
+          "routing": {
+            "reasoning": "Query combines document search with structured data",
+            "route": "hybrid"
+          },
+          "search_time_ms": 125.5,
+          "total_results": 3
+        }
+      },
+      "SearchResultChunk": {
+        "properties": {
+          "chunk_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Chunk Id",
+            "description": "Database chunk ID"
+          },
+          "file_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "File Id",
+            "description": "File ID the chunk belongs to"
+          },
+          "file_name": {
+            "type": "string",
+            "title": "File Name",
+            "description": "Original filename"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id",
+            "description": "Project ID"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content",
+            "description": "Chunk text content"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score",
+            "description": "Similarity score (0.0 to 1.0)"
+          },
+          "chunk_index": {
+            "type": "integer",
+            "title": "Chunk Index",
+            "description": "Index of chunk within file"
+          },
+          "page_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Number",
+            "description": "Page number if available"
+          },
+          "start_page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Page",
+            "description": "Starting page number"
+          },
+          "end_page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Page",
+            "description": "Ending page number"
+          },
+          "token_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Token Count",
+            "description": "Number of tokens in chunk"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mime Type",
+            "description": "File MIME type"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category",
+            "description": "File category"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags",
+            "description": "File tags"
+          },
+          "document_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Type",
+            "description": "Document type"
+          },
+          "reference_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Id",
+            "description": "Client-provided file reference ID"
+          },
+          "blob_storage_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blob Storage Path",
+            "description": "Full chunk JSON path in blob storage"
+          },
+          "bounding_boxes": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bounding Boxes",
+            "description": "Bounding boxes for chunk highlighting: {content_id: {page: [x1, y1, x3, y3]}}"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunk_id",
+          "file_id",
+          "file_name",
+          "content",
+          "score",
+          "chunk_index"
+        ],
+        "title": "SearchResultChunk",
+        "description": "Individual search result chunk."
+      },
+      "SearchResults": {
+        "properties": {
+          "semantic": {
+            "items": {
+              "$ref": "#/components/schemas/SearchResultChunk"
+            },
+            "type": "array",
+            "title": "Semantic",
+            "description": "Semantic search results from vector store",
+            "default": []
+          },
+          "structured": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StructuredResult"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Structured query results with schema"
+          }
+        },
+        "type": "object",
+        "title": "SearchResults",
+        "description": "Container for all result types."
+      },
+      "SignupRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email",
+            "description": "User email address"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "title": "Password",
+            "description": "User password (min 8 characters)"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "User full name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password",
+          "name"
+        ],
+        "title": "SignupRequest",
+        "description": "Request body for user signup."
+      },
+      "SocialLoginResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token",
+            "description": "JWT access token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "description": "Token type (always 'bearer')",
+            "default": "bearer"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In",
+            "description": "Token expiry time in seconds"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserResponse",
+            "description": "Authenticated user information"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "expires_in",
+          "user"
+        ],
+        "title": "SocialLoginResponse",
+        "description": "Response after successful social login."
+      },
+      "StructuredResult": {
+        "properties": {
+          "columns": {
+            "items": {
+              "$ref": "#/components/schemas/ColumnInfo"
+            },
+            "type": "array",
+            "title": "Columns",
+            "description": "Column metadata for the result set",
+            "default": []
+          },
+          "rows": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Rows",
+            "description": "Result rows as key-value objects",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "StructuredResult",
+        "description": "Structured query results with schema metadata."
+      },
+      "TestConnectionResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "tested_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Tested At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "message",
+          "tested_at"
+        ],
+        "title": "TestConnectionResponse",
+        "description": "Response for testing a connector connection."
+      },
+      "TokenResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token",
+            "description": "JWT access token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "description": "Token type",
+            "default": "bearer"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In",
+            "description": "Token expiry time in seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "expires_in"
+        ],
+        "title": "TokenResponse",
+        "description": "Response body for authentication token."
+      },
+      "UpdateExamplesRequest": {
+        "properties": {
+          "examples": {
+            "items": {
+              "$ref": "#/components/schemas/FewShotExample"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Examples"
+          }
+        },
+        "type": "object",
+        "required": [
+          "examples"
+        ],
+        "title": "UpdateExamplesRequest",
+        "description": "Request to update few-shot examples for Text2SQL."
+      },
+      "UpdateSchemaRequest": {
+        "properties": {
+          "tables": {
+            "items": {
+              "$ref": "#/components/schemas/SchemaTableUpdate"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Tables"
+          },
+          "relationships": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SchemaRelationship"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relationships"
+          },
+          "schema_notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Notes",
+            "description": "Additional notes about the schema"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tables"
+        ],
+        "title": "UpdateSchemaRequest",
+        "description": "Request to update schema context for Text2SQL."
+      },
+      "UserResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "email_verified": {
+            "type": "boolean",
+            "title": "Email Verified",
+            "description": "Whether email is verified",
+            "default": false
+          },
+          "social_auth_platform": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Social Auth Platform",
+            "description": "Social auth platform (workos, clerk, auth0, etc.) - None for local users"
+          },
+          "auth_provider": {
+            "type": "string",
+            "title": "Auth Provider",
+            "description": "Auth provider (local, google, github, microsoft, etc.)",
+            "default": "local"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "name",
+          "is_active",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "UserResponse",
+        "description": "Response body for user information (NO password!)."
+      },
+      "UserUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "User full name"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "email"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email",
+            "description": "User email address"
+          }
+        },
+        "type": "object",
+        "title": "UserUpdate",
+        "description": "Request body for updating user profile."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
