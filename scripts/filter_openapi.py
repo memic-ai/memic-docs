@@ -58,11 +58,17 @@ OPERATION_OVERRIDES: dict[tuple[str, str], dict[str, str]] = {
         "description": "Returns all projects in your organization.",
     },
     ("/api/v1/search", "post"): {
-        "summary": "Semantic search",
+        "summary": "Unified search",
         "operationId": "search",
         "description": (
-            "Run semantic search scoped to the environment resolved from "
-            "your API key. Returns ranked passages with source citations."
+            "Runs unified search across both unstructured documents and "
+            "structured connector-backed data in your environment. Memic "
+            "classifies the incoming query and intelligently routes it — "
+            "natural-language questions are answered by semantic search "
+            "over indexed documents, while structured queries (filters, "
+            "aggregations, lookups) hit connector-backed sources. Returns "
+            "ranked results with source citations plus routing metadata "
+            "so you can see which path was taken."
         ),
     },
     ("/api/v1/chat", "post"): {
