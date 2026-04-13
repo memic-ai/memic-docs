@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 80" fill="none">
+  <style>
+    .box { fill: #1a1a1a; stroke: #2a2a2a; stroke-width: 1.5; rx: 8; }
+    .box-active { fill: #16a34a1a; stroke: #16a34a; stroke-width: 1.5; rx: 8; }
+    .label { fill: #e5e5e5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+    .sublabel { fill: #737373; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; }
+    .arrow { stroke: #404040; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#404040"/>
+    </marker>
+  </defs>
+
+  <!-- Organization -->
+  <rect x="0" y="8" width="150" height="56" class="box"/>
+  <text x="75" y="32" text-anchor="middle" class="label">Organization</text>
+  <text x="75" y="48" text-anchor="middle" class="sublabel">Your company</text>
+
+  <!-- Arrow 1 -->
+  <line x1="154" y1="36" x2="184" y2="36" class="arrow"/>
+
+  <!-- Project -->
+  <rect x="188" y="8" width="150" height="56" class="box"/>
+  <text x="263" y="32" text-anchor="middle" class="label">Project</text>
+  <text x="263" y="48" text-anchor="middle" class="sublabel">Product / workload</text>
+
+  <!-- Arrow 2 -->
+  <line x1="342" y1="36" x2="372" y2="36" class="arrow"/>
+
+  <!-- Environment (highlighted) -->
+  <rect x="376" y="8" width="150" height="56" class="box-active"/>
+  <text x="451" y="32" text-anchor="middle" class="label" fill="#4ade80">Environment</text>
+  <text x="451" y="48" text-anchor="middle" class="sublabel" fill="#86efac">Isolation boundary</text>
+
+  <!-- Arrow 3 -->
+  <line x1="530" y1="36" x2="560" y2="36" class="arrow"/>
+
+  <!-- Folder -->
+  <rect x="564" y="8" width="150" height="56" class="box"/>
+  <text x="639" y="32" text-anchor="middle" class="label">Folder</text>
+  <text x="639" y="48" text-anchor="middle" class="sublabel">Organizational</text>
+</svg>
