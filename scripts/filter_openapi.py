@@ -7,7 +7,7 @@ Memic's Application API.
 
 Usage:
     python scripts/filter_openapi.py \
-        https://memic-backend-qa.up.railway.app/openapi.json \
+        https://qa-api.memic.ai/openapi.json \
         api-reference/openapi.json
 
     # Or against prod:
