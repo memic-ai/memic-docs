@@ -32,7 +32,7 @@ curl "https://api.memic.ai/api/v1/files?page=1&page_size=50" \
   "total": 237,
   "page": 1,
   "page_size": 50,
-  "has_more": true
+  "total_pages": 5
 }
 ```
 
@@ -40,33 +40,23 @@ curl "https://api.memic.ai/api/v1/files?page=1&page_size=50" \
 - **`total`** — total count across all pages
 - **`page`** — the page you requested (echoed back)
 - **`page_size`** — the page size you requested (echoed back)
-- **`has_more`** — `true` if another page exists
+- **`total_pages`** — number of pages at this `page_size`; another page exists while `page < total_pages`
 
 ## Iterating through all pages
 
-### Python (using the SDK)
+### Python (SDK)
 
 ```python
 from memic import Memic
 
 client = Memic()
 
-for file in client.files.iter_all():
-    print(file.name)
-```
-
-The SDK handles pagination transparently via a generator. Use this when you
-need to process every file without thinking about pages.
-
-### Python (manual)
-
-```python
 page = 1
 while True:
-    response = client.files.list(page=page, page_size=100)
-    for file in response.items:
-        print(file.name)
-    if not response.has_more:
+    files = client.list_files(page=page, page_size=100)
+    for file in files:
+        print(file.original_filename, file.status)
+    if page >= files.total_pages:
         break
     page += 1
 ```
@@ -79,7 +69,7 @@ while :; do
   resp=$(curl -s "$MEMIC_BASE_URL/files?page=$page&page_size=100" \
     -H "X-API-Key: $MEMIC_API_KEY")
   echo "$resp" | jq -r '.items[].name'
-  if [[ $(echo "$resp" | jq '.has_more') != "true" ]]; then
+  if (( page >= $(echo "$resp" | jq '.total_pages') )); then
     break
   fi
   page=$((page + 1))
@@ -91,6 +81,5 @@ done
 - **Prefer `page_size=100`** (the maximum) to reduce the number of round-trips
 - **Don't re-fetch old pages** if you're only looking for new items — keep a
   local cursor of the highest `created_at` you've seen and filter client-side
-- **Use the SDK's iterator** when you need to process everything — it handles
-  pagination correctly even if items shift between pages due to concurrent
-  writes
+- **Expect shifts during concurrent writes** — files are listed newest first,
+  so uploads made while you paginate can push items onto later pages

@@ -1,14 +1,10 @@
 ---
 title: "Python SDK — Reference"
-description: "Every method and parameter in the memic Python SDK."
+description: "Every method, type, and exception in the memic Python SDK."
 ---
 
-<Info>
-  This reference page is a placeholder for v1. A future release will
-  auto-generate it from the `memic` package docstrings on every SDK release.
-  For now, refer to the [API Reference](/api-reference/introduction) for
-  endpoint-level details.
-</Info>
+This page documents `memic` **0.6.x**. Every method maps to one or more
+endpoints in the [API Reference](/api-reference/introduction).
 
 ## Client
 
@@ -16,90 +12,137 @@ description: "Every method and parameter in the memic Python SDK."
 
 ```python
 Memic(
-    api_key: str = None,
-    base_url: str = "https://api.memic.ai/api/v1",
-    timeout: float = 30.0,
-    max_retries: int = 3,
+    api_key: str | None = None,   # default: MEMIC_API_KEY env var
+    base_url: str | None = None,  # default: MEMIC_BASE_URL env var, else https://api.memic.ai/api/v1
+    timeout: int = 30,            # seconds, per request
 )
 ```
 
-The main SDK client. If `api_key` is not provided, it reads from the
-`MEMIC_API_KEY` environment variable.
+Raises `AuthenticationError` if no API key is passed or set in the environment.
 
 ## Context
 
-### `client.me()`
+Your API key is bound to one organization, project, and environment. The
+client resolves them lazily on first access (one `GET /me` call, cached):
 
-Return the organization, project, and environment resolved from the API key.
-
-Maps to: `GET /me`
+| Property | Type | Example |
+|---|---|---|
+| `client.org_id` | `str` | `"e692737c-..."` |
+| `client.project_id` | `str \| None` | `"75b2b9f4-..."` |
+| `client.environment_slug` | `str \| None` | `"production"` |
 
 ## Projects
 
-### `client.projects.list()`
+### `client.list_projects() -> list[Project]`
 
-Return all projects in the organization.
+Projects in your organization. `Project` has `id`, `name`, `organization_id`,
+`is_active`, `created_at`, `updated_at`.
 
 Maps to: `GET /projects`
 
 ## Files
 
-### `client.files.upload(path: str)`
+### `client.upload_file(file_path, ...) -> File`
 
-Upload a file from the local filesystem. Handles init + PUT + confirm
-internally.
+Upload a local file. Handles init, the presigned upload, and confirm, then
+(by default) waits until processing finishes.
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `file_path` | `str \| Path` | required | Path to the file |
+| `wait_for_ready` | `bool` | `True` | Poll until the file is `ready` |
+| `reference_id` | `str` | `None` | Your own ID for the file, filterable in search |
+| `metadata` | `dict` | `None` | Custom metadata |
+| `poll_interval` | `float` | `2.0` | Seconds between status checks |
+| `poll_timeout` | `float` | `300` | Max seconds to wait |
+
+Raises `FileNotFoundError` if the path doesn't exist, and `MemicError` if
+processing fails or the timeout is reached.
 
 Maps to: `POST /files/init` + presigned `PUT` + `POST /files/{id}/confirm`
 
-### `client.files.list(page=1, page_size=50)`
+### `client.get_file_status(file_id) -> File`
 
-List files in the current environment.
-
-Maps to: `GET /files`
-
-### `client.files.iter_all()`
-
-Iterator that yields every file, handling pagination transparently.
-
-### `client.files.get_status(file_id: str)`
-
-Return the processing status of a file.
+Current state of a file. `File.status` is a `FileStatus` with helpers
+`status.is_processing` and `status.is_failed`; finished files are `FileStatus.READY`.
 
 Maps to: `GET /files/{file_id}/status`
 
-### `client.files.delete(file_id: str)`
+### `client.wait_for_ready(file_id, poll_interval=2.0, poll_timeout=300) -> File`
 
-Delete a file and all associated vectors/chunks.
+Poll until the file is `ready`. Raises `MemicError` on failure or timeout.
+
+### `client.list_files(page=1, page_size=50) -> FileList`
+
+One page of files in your environment (max `page_size` 100). Iterate it to
+get `File` objects; `total` and `total_pages` give pagination totals.
+
+Maps to: `GET /files`
+
+### `client.delete_file(file_id) -> None`
+
+Delete a file and its indexed content. Raises `NotFoundError` if it doesn't exist.
 
 Maps to: `DELETE /files/{file_id}`
 
+`File` fields: `id`, `name`, `original_filename`, `size`, `mime_type`,
+`project_id`, `status`, `reference_id`, `error_message`, `total_chunks`,
+`total_embeddings`, `created_at`, `updated_at`.
+
 ## Search
 
-### `client.search(query: str, top_k: int = 5, filters: dict = None)`
+### `client.search(query, ...) -> SearchResults`
 
-Run semantic search against the environment.
+Search your documents and connected databases. Memic routes the query to
+documents, a database, or both.
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `query` | `str` | required | What to search for |
+| `file_ids` | `list[str]` | `None` | Only search these files |
+| `top_k` | `int` | API default (10) | Max results (max 50) |
+| `min_score` | `float` | API default (0.2) | Minimum similarity; relevant matches typically score 0.3–0.6 |
+| `filters` | `MetadataFilters` | `None` | `reference_id(s)`, `page_number(s)`, `page_range`, `category`, `document_type` |
+
+`SearchResults` is iterable over document hits (`SearchResult`), and also has:
+
+- `results.semantic` — list of `SearchResult`: `content`, `score`, `file_id`,
+  `file_name`, `page_number`, `start_page`, `end_page`, `chunk_index`,
+  `reference_id`, `category`, `document_type`
+- `results.structured` — `StructuredResult` (`columns`, `rows`) when the
+  query was answered from a database, else `None`
+- `results.routing` — `SearchRouting`: `route` (`semantic` / `structured` /
+  `hybrid`), `reasoning`, `connector_name`, `sql_generated`
+- `total_results`, `search_time_ms`, `has_documents`, `has_structured`
 
 Maps to: `POST /search`
 
 ## Prompts
 
-### `client.prompts.get(name: str)`
+### `client.get_prompt(name) -> Prompt`
 
-Return the live version of a managed prompt. The returned object has a
-`.render(**kwargs)` method for variable substitution.
+The live version of a managed prompt in your environment. `Prompt` has
+`name`, `body`, `variables`, `version_number`, and:
+
+- `prompt.render(**values)` — substitute `{{variables}}`; raises
+  `PromptVariableMissingError` if one is missing
+- `prompt.render_safe(**values)` — leaves unknown placeholders in place
+
+Raises `NotFoundError` if the prompt doesn't exist or has no live version.
 
 Maps to: `GET /prompts/{name}`
 
 ## Exceptions
 
+All except `PromptVariableMissingError` (a `ValueError`) inherit from `MemicError`.
+
 | Exception | When raised |
 |---|---|
-| `AuthenticationError` | 401 from the API |
-| `ForbiddenError` | 403 |
+| `AuthenticationError` | Missing API key, or 401 / 403 from the API |
 | `NotFoundError` | 404 |
-| `RateLimitError` | 429 (includes `retry_after` attribute) |
-| `ServerError` | 5xx |
-| `NetworkError` | Connection/timeout issues |
+| `APIError` | Any other error response or network failure; has `status_code` and `response_body` |
+| `MemicError` | File processing failed or `wait_for_ready` timed out |
+| `PromptVariableMissingError` | `Prompt.render()` missing a variable (a `ValueError`) |
 
 ## Related
 

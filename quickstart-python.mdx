@@ -4,7 +4,7 @@ description: "Install, authenticate, upload a file, and search — in five minut
 ---
 
 This guide takes you from zero to a working search query against your own
-content. You'll need Python 3.10+ and a Memic API key from the
+content. You'll need Python 3.8+ and a Memic API key from the
 [dashboard](https://memic.ai/dashboard/api-keys).
 
 ## 1. Install the SDK
@@ -42,31 +42,31 @@ client = Memic(api_key="mk_live_...")
 from memic import Memic
 
 client = Memic()
-print(client.me())
-# ApiKeyInfo(organization_name='...', project_name='...', environment_slug='production')
+print(client.project_id, client.environment_slug)
+# 75b2b9f4-... production
 ```
 
-If this returns your org and project, you're authenticated correctly.
+If this prints your project and environment, you're authenticated correctly.
 
 ## 4. Upload a file
 
 Memic's upload flow uses presigned URLs so large files go directly to storage
-without passing through the API server. The SDK handles both steps for you:
+without passing through the API server. The SDK handles both steps and, by
+default, waits until processing (parsing, chunking, embedding) is done:
 
 ```python
-result = client.files.upload("./product-handbook.pdf")
-print(result.file_id)
+file = client.upload_file("./product-handbook.pdf")
+print(file.id, file.status)  # ... FileStatus.READY
 ```
 
-The file is queued for processing (chunking, embedding, indexing). You can
-poll for status:
+Typical processing time for a PDF is under a minute. To return immediately
+and check later, pass `wait_for_ready=False`:
 
 ```python
-status = client.files.get_status(result.file_id)
-print(status.status)  # pending → processing → ready
+file = client.upload_file("./product-handbook.pdf", wait_for_ready=False)
+status = client.get_file_status(file.id)
+print(status.status, status.status.is_processing)
 ```
-
-Typical processing time for a PDF is under 30 seconds.
 
 ## 5. Search your content
 
@@ -75,9 +75,9 @@ Once the file is `ready`, semantic search works immediately:
 ```python
 results = client.search("what is our refund policy")
 
-for hit in results.semantic:
-    print(f"[{hit.score:.2f}] {hit.text[:200]}...")
-    print(f"   from {hit.source.file_name}")
+for hit in results:
+    print(f"[{hit.score:.2f}] {hit.content[:200]}...")
+    print(f"   from {hit.file_name}, page {hit.page_number}")
 ```
 
 ## Next steps

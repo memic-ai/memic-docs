@@ -18,7 +18,7 @@ Every file upload is a three-step process:
 3. **Confirm** — call `POST /files/{id}/confirm` to signal upload is complete.
    Memic queues the file for processing.
 
-The Python SDK wraps all three steps into a single `client.files.upload(...)`
+The Python SDK wraps all three steps into a single `client.upload_file(...)`
 call, but if you're calling the API directly (or uploading from a browser),
 you'll do each step yourself. See the [cURL quickstart](/quickstart-curl) for
 the raw HTTP flow.
@@ -28,17 +28,20 @@ the raw HTTP flow.
 After confirm, a file goes through these statuses:
 
 ```
-pending → processing → ready
-                    ↘ failed
+uploaded → conversion_* → parsing_* → chunking_* → embedding_* → ready
 ```
 
-- **`pending`** — queued, not yet picked up by a worker
-- **`processing`** — being chunked, embedded, and indexed
+- **`uploaded`** — received, queued for processing
+- **`conversion_started` / `_complete`** — Office files (Word, PowerPoint,
+  Excel) are converted first; PDFs and text skip this step
+- **`parsing_*`, `chunking_*`, `embedding_*`** — being parsed, split into
+  chunks, and indexed
 - **`ready`** — searchable
-- **`failed`** — processing failed (check `/files/{id}/status` for the reason)
+- **`*_failed`** (e.g. `parsing_failed`) — processing failed at that step;
+  `error_message` on `/files/{id}/status` has the reason
 
-Typical times: a PDF under 10MB is usually `ready` within 30 seconds. Larger
-files or spreadsheets can take longer.
+Typical times: a PDF is usually `ready` within a minute; Office files take a
+little longer because of the conversion step.
 
 ## Polling vs waiting
 
@@ -66,19 +69,17 @@ logical sections (e.g. chapters) and upload as separate files.
 
 ## Batch uploads
 
-The Python SDK provides a batch helper that uploads multiple files in
-parallel:
+Start every upload without waiting, then wait for them together — processing
+runs in parallel on Memic's side:
 
 ```python
-results = client.files.upload_batch([
-    "./doc1.pdf",
-    "./doc2.pdf",
-    "./doc3.pdf",
-])
+paths = ["./doc1.pdf", "./doc2.pdf", "./doc3.pdf"]
+
+files = [client.upload_file(p, wait_for_ready=False) for p in paths]
+ready = [client.wait_for_ready(f.id) for f in files]
 ```
 
-Under the hood this calls `init` + `PUT` + `confirm` for each file with
-controlled concurrency.
+Each `upload_file` call does `init` + `PUT` + `confirm` for one file.
 
 ## Replacing a file
 

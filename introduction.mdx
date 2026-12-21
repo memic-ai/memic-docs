@@ -64,8 +64,8 @@ Every new feature extends one of these. Every new agent duplicates some of
 them. Every new customer means another isolation layer to maintain.
 
 **Memic collapses all of it** into a small API. You write
-`client.search(query)`, `client.prompts.get("planner-system")`, or
-`client.files.upload(...)` — the underlying storage, retrieval, tenancy,
+`client.search(query)`, `client.get_prompt("planner-system")`, or
+`client.upload_file(...)` — the underlying storage, retrieval, tenancy,
 and versioning is handled.
 
 ## The shape of the API

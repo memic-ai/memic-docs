@@ -16,9 +16,12 @@ back the right answer.
 ```python
 results = client.search("what is our refund policy")
 
-for hit in results.semantic:
-    print(f"[{hit.score:.2f}] {hit.text[:200]}...")
-    print(f"   from {hit.source.file_name}")
+for hit in results:
+    print(f"[{hit.score:.2f}] {hit.content[:200]}...")
+    print(f"   from {hit.file_name}, page {hit.page_number}")
+
+if results.structured:  # answered from a connected database
+    print(results.routing.sql_generated, results.structured.rows[:3])
 ```
 
 Or via HTTP:
@@ -125,14 +128,24 @@ more passage text is returned over the wire.
 
 ## Filtering
 
-Scope searches to specific folders or file types via the `filters` field:
+Scope searches to specific files with `file_ids`, or by metadata with
+`filters` — `reference_id(s)`, `page_number(s)`, `page_range`, `category`,
+`document_type`:
 
 ```python
+from memic import MetadataFilters, PageRange
+
 results = client.search(
-    query="refund policy",
-    filters={"folder": "legal", "file_types": ["pdf"]}
+    "refund policy",
+    filters=MetadataFilters(
+        reference_id="POLICY-2026",
+        page_range=PageRange(gte=1, lte=20),
+    ),
 )
 ```
+
+Over HTTP, the same filters go in `metadata_filters`; `reference_id` is the
+value you passed when uploading the file.
 
 Filters apply to the semantic side. Structured queries use their own
 filters embedded in the query text.

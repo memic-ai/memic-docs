@@ -43,11 +43,15 @@ encryption key.
 
 ## Provisioning flow
 
-When a new customer signs up:
+When a new customer signs up, create an environment and an API key for them
+in the Memic dashboard (**Projects → your project → New environment**, then
+**API Keys**), and store the key. If you need to automate this, the flow looks
+like the sketch below — `memic_admin` stands in for Memic's management API,
+which is **not** part of the `memic` SDK:
 
 ```python
 def provision_customer(db, customer_name: str) -> Customer:
-    # 1. Create the environment in Memic
+    # 1. Create the environment in Memic (management API, not the SDK)
     env = memic_admin.environments.create(
         project_id=MEMIC_PROJECT_ID,
         slug=f"customer-{slugify(customer_name)}",
@@ -114,7 +118,7 @@ In your test suite, assert that cross-customer queries return nothing:
 def test_customer_isolation():
     # Upload a file to Customer A's environment
     client_a = Memic(api_key=customer_a_key)
-    client_a.files.upload("./a-secret.pdf")
+    client_a.upload_file("./a-secret.pdf")  # waits until searchable
 
     # Query from Customer B's environment — should return 0 results
     client_b = Memic(api_key=customer_b_key)

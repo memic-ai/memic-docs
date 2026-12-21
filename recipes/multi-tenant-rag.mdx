@@ -29,7 +29,7 @@ Customer data never crosses environment boundaries.
 
 - Working app with authentication and a customer/tenant concept
 - Memic project with at least one environment
-- Python 3.10+ (examples use FastAPI)
+- Python 3.8+ (examples use FastAPI)
 - `pip install memic fastapi uvicorn`
 
 ## Step 1 — Provisioning
@@ -59,8 +59,8 @@ async def upload_document(
     with open(temp_path, "wb") as f:
         f.write(await file.read())
 
-    result = memic.files.upload(temp_path)
-    return {"file_id": result.file_id, "status": "processing"}
+    uploaded = memic.upload_file(temp_path, wait_for_ready=False)
+    return {"file_id": uploaded.id, "status": uploaded.status.value}
 ```
 
 ## Step 3 — Status polling endpoint
@@ -73,7 +73,8 @@ def document_status(
     file_id: str,
     memic: Memic = Depends(get_memic_client),
 ):
-    return memic.files.get_status(file_id)
+    file = memic.get_file_status(file_id)
+    return {"file_id": file.id, "status": file.status.value, "error": file.error_message}
 ```
 
 ## Step 4 — Answer endpoint
