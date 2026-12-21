@@ -1,9 +1,9 @@
 ---
 title: "Multi-tenant RAG for SaaS"
-description: "A complete pattern for embedding RAG into a SaaS product with customer-facing chat."
+description: "A complete pattern for embedding RAG into a SaaS product: Memic retrieves, your LLM answers."
 ---
 
-This recipe combines environments, chat, and prompts into a complete
+This recipe combines environments, search, and prompts into a complete
 multi-tenant RAG pattern. Use it as a blueprint if you're adding AI features
 to an existing SaaS product.
 
@@ -76,38 +76,48 @@ def document_status(
     return memic.files.get_status(file_id)
 ```
 
-## Step 4 — Chat endpoint
+## Step 4 — Answer endpoint
 
-The core of the RAG experience:
+The core of the RAG experience: retrieve context from Memic, answer with your own LLM.
 
 ```python
+from openai import OpenAI
 from pydantic import BaseModel
 
-
-class ChatRequest(BaseModel):
-    messages: list[dict]
+llm = OpenAI()
 
 
-@app.post("/chat")
-def chat(
-    req: ChatRequest,
+class AskRequest(BaseModel):
+    question: str
+
+
+@app.post("/ask")
+def ask(
+    req: AskRequest,
     memic: Memic = Depends(get_memic_client),
 ):
     # Load the live version of the system prompt from Memic
-    system_prompt = memic.prompts.get("chatbot-system")
-    rendered = system_prompt.render(
+    system_prompt = memic.get_prompt("assistant-system").render(
         company_name=get_current_customer().name,
     )
 
-    messages = [
-        {"role": "system", "content": rendered},
-        *req.messages,
-    ]
+    # Retrieve only the relevant passages for this customer
+    results = memic.search(req.question, top_k=5)
+    context = "\n\n".join(
+        f"[{i + 1}] {hit.file_name}: {hit.content}" for i, hit in enumerate(results)
+    )
 
-    result = memic.chat(messages=messages)
+    answer = llm.chat.completions.create(
+        model="gpt-6-luna",
+        messages=[
+            {"role": "system", "content": f"{system_prompt}\n\nSources:\n{context}"},
+            {"role": "user", "content": req.question},
+        ],
+    ).choices[0].message.content
+
     return {
-        "answer": result.answer,
-        "citations": result.citations,
+        "answer": answer,
+        "sources": [{"file": hit.file_name, "page": hit.page_number} for hit in results],
     }
 ```
 
@@ -116,11 +126,11 @@ Notice two things:
 1. **The system prompt lives in Memic**, not in your code. You can tune the
    assistant's persona from the dashboard without shipping new code.
 2. **`memic` is scoped to the current customer** via `Depends(get_memic_client)`.
-   Search, chat, prompts — everything is automatically tenant-isolated.
+   Search and prompts are automatically tenant-isolated.
 
 ## Step 5 — Frontend integration
 
-Your frontend calls your backend (`/documents`, `/chat`) the same as it
+Your frontend calls your backend (`/documents`, `/ask`) the same as it
 would any other API. It doesn't know Memic exists. Memic is an
 implementation detail of your backend, not a direct frontend dependency.
 
@@ -137,7 +147,7 @@ At minimum, test:
    zero results
 2. **Prompt rendering** — fetch `chatbot-system`, render with a fake
    `company_name`, assert the output contains the company name
-3. **End-to-end chat** — upload a known file, wait for `ready`, chat, assert
+3. **End-to-end answer** — upload a known file, wait for `ready`, call `/ask`, assert
    the answer references the file
 
 ## What's next?

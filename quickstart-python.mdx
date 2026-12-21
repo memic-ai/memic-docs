@@ -80,18 +80,6 @@ for hit in results.semantic:
     print(f"   from {hit.source.file_name}")
 ```
 
-## 6. Chat over your content
-
-Search returns passages; chat returns grounded answers:
-
-```python
-response = client.chat("Summarize our refund policy in three bullet points")
-
-print(response.answer)
-for citation in response.citations:
-    print(f"  → {citation.file_name} (p. {citation.page})")
-```
-
 ## Next steps
 
 <CardGroup cols={2}>
@@ -101,8 +89,8 @@ for citation in response.citations:
   <Card title="Guide: Search" icon="magnifying-glass" href="/guides/search">
     Filters, top-k tuning, hybrid retrieval.
   </Card>
-  <Card title="Recipe: Chatbot" icon="comments" href="/recipes/chatbot-with-memory">
-    Build a customer-facing chat over your docs.
+  <Card title="Recipe: Multi-tenant RAG" icon="users" href="/recipes/multi-tenant-rag">
+    Feed Memic search results to your own LLM, per customer.
   </Card>
   <Card title="API Reference" icon="code" href="/api-reference/introduction">
     Every endpoint, every parameter.

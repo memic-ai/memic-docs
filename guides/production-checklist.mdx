@@ -43,15 +43,15 @@ None of it is hard, but missing any one item has bitten customers.
 - [ ] **Validate file types client-side** too — avoid a round-trip for
       unsupported formats
 
-## Search and chat
+## Search
 
-- [ ] **Cache identical queries** where appropriate — search and chat are
+- [ ] **Cache identical queries** where appropriate — search is
       rate-limited
 - [ ] **Use `top_k` appropriate to your UI** — 5-10 for RAG prompts, 20+ for
       search UIs
-- [ ] **Render citations** on chat responses so users can verify answers
-- [ ] **Set sensible timeouts** on your HTTP client — 30s for search,
-      60s for chat
+- [ ] **Show sources** (file name, page) next to answers built from search
+      results so users can verify them
+- [ ] **Set sensible timeouts** on your HTTP client — 30s for search
 
 ## Multi-tenancy
 

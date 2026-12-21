@@ -39,7 +39,6 @@ api-reference/               # REST API docs
 guides/                      # How-to guides
 ├── ingestion.mdx
 ├── search.mdx
-├── chat.mdx
 ├── environments.mdx
 ├── prompts.mdx
 └── production-checklist.mdx
