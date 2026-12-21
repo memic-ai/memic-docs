@@ -65,7 +65,7 @@ To refresh after backend changes:
 ```bash
 # From QA (recommended while iterating)
 python3 scripts/filter_openapi.py \
-  https://memic-backend-qa.up.railway.app/openapi.json \
+  https://qa-api.memic.ai/openapi.json \
   api-reference/openapi.json
 
 # From production (once deployed)
