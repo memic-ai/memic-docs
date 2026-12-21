@@ -11,7 +11,7 @@ The official Memic Python SDK is published on PyPI as `memic`.
 pip install memic
 ```
 
-Requires Python 3.10 or newer.
+Requires Python 3.8 or newer.
 
 ## Authenticate
 
@@ -36,20 +36,20 @@ client = Memic(api_key="mk_live_...")
 ## First call
 
 ```python
-print(client.me())
+print(client.org_id, client.project_id, client.environment_slug)
 ```
 
-If this prints your org and project info, you're good.
+If this prints your IDs and environment, you're good.
 
 ## What's in the SDK
 
-The `Memic` client exposes these resources:
+The `Memic` client exposes:
 
-- **`client.me()`** — return the context resolved from your API key
-- **`client.projects`** — list projects
-- **`client.files`** — upload, list, delete, status
-- **`client.search(query)`** — semantic search
-- **`client.prompts`** — fetch managed prompts
+- **`client.org_id` / `project_id` / `environment_slug`** — context resolved from your API key
+- **`client.list_projects()`** — list projects
+- **`client.upload_file()`**, **`list_files()`**, **`get_file_status()`**, **`delete_file()`** — files
+- **`client.search(query)`** — search documents and connected databases
+- **`client.get_prompt(name)`** — fetch managed prompts
 
 See the [full reference](/sdks/python/reference) for every method and
 parameter.
@@ -60,10 +60,9 @@ The `Memic` constructor accepts optional parameters:
 
 ```python
 client = Memic(
-    api_key="mk_live_...",           # default: MEMIC_API_KEY env var
-    base_url="https://api.memic.ai/api/v1",  # default
-    timeout=30.0,                    # default, in seconds
-    max_retries=3,                   # default
+    api_key="mk_live_...",                   # default: MEMIC_API_KEY env var
+    base_url="https://api.memic.ai/api/v1",  # default (or MEMIC_BASE_URL env var)
+    timeout=30,                              # default, in seconds
 )
 ```
 
@@ -72,7 +71,7 @@ client = Memic(
 The SDK raises typed exceptions for common failures:
 
 ```python
-from memic import Memic, AuthenticationError, NotFoundError, RateLimitError
+from memic import Memic, APIError, AuthenticationError, NotFoundError
 
 client = Memic()
 
@@ -80,10 +79,13 @@ try:
     client.search("test")
 except AuthenticationError:
     print("Check your API key")
-except RateLimitError as e:
-    print(f"Rate limited, retry after {e.retry_after}s")
 except NotFoundError as e:
     print(f"Not found: {e}")
+except APIError as e:
+    if e.status_code == 429:
+        print("Rate limited, back off and retry")
+    else:
+        print(f"API error {e.status_code}: {e}")
 ```
 
 ## Related

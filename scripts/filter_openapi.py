@@ -134,6 +134,49 @@ REQUEST_EXAMPLES: dict[tuple[str, str], dict] = {
 }
 
 
+# User-facing descriptions for request/response schemas whose backend
+# docstrings are written for Memic developers, not API users.
+SCHEMA_DESCRIPTIONS: dict[str, str] = {
+    "PublicSearchRequest": (
+        "Search request. Your API key determines the project and environment, "
+        "so only the query and optional filters are needed."
+    ),
+}
+
+
+def prune_unused_schemas(spec: dict) -> None:
+    """Drop component schemas no public operation references.
+
+    FastAPI emits schemas for every route, including internal ones (e.g. the
+    dashboard's SearchRequest with project_id/environment_slug), which would
+    otherwise show up in the docs.
+    """
+    schemas = spec.get("components", {}).get("schemas", {})
+    seen: set[str] = set()
+
+    def walk(node) -> None:
+        if isinstance(node, dict):
+            ref = node.get("$ref")
+            if isinstance(ref, str) and ref.startswith("#/components/schemas/"):
+                name = ref.rsplit("/", 1)[-1]
+                if name not in seen and name in schemas:
+                    seen.add(name)
+                    walk(schemas[name])
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(spec.get("paths", {}))
+    for name in list(schemas):
+        if name not in seen:
+            del schemas[name]
+    for name, description in SCHEMA_DESCRIPTIONS.items():
+        if name in schemas:
+            schemas[name]["description"] = description
+
+
 def clean_operations(paths: dict) -> None:
     """Strip redundant x-api-key parameters and apply operation overrides.
 
@@ -241,6 +284,7 @@ def filter_spec(spec: dict) -> dict:
         ),
     }
     spec["paths"] = filtered_paths
+    prune_unused_schemas(spec)
 
     # Explicit server URL. Without this, Mintlify's try-it playground
     # falls back to the `https://api.example.com` placeholder. Only prod

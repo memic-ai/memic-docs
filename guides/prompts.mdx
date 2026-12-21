@@ -27,7 +27,7 @@ Context:
 Mark a version as **live**, then fetch it at runtime:
 
 ```python
-prompt = client.prompts.get("customer-support-system")
+prompt = client.get_prompt("customer-support-system")
 
 rendered = prompt.render(
     company_name="Acme Corp",
@@ -64,7 +64,8 @@ detects them automatically when you fetch the prompt and expects you to
 supply values in `render()`.
 
 If you pass a variable that isn't in the prompt, it's ignored. If you don't
-pass a variable the prompt expects, `render()` raises an error.
+pass a variable the prompt expects, `render()` raises
+`PromptVariableMissingError` (use `render_safe()` to leave it in place instead).
 
 ## Use cases
 
