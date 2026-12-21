@@ -135,6 +135,16 @@ OPERATION_OVERRIDES: dict[tuple[str, str], dict[str, str]] = {
 }
 
 
+# Minimal request bodies for the try-it playground and code samples. Without
+# these, Mintlify fills every optional field with placeholders (`<string>`,
+# example UUIDs, page 2...), and those filters make the request match nothing.
+# Leave tuning params (min_score etc.) out so the API's own defaults apply.
+REQUEST_EXAMPLES: dict[tuple[str, str], dict] = {
+    ("/api/v1/search", "post"): {"query": "What are the key findings?", "top_k": 5},
+    ("/api/v1/chat", "post"): {"question": "What are the key findings?"},
+}
+
+
 def clean_operations(paths: dict) -> None:
     """Strip redundant x-api-key parameters and apply operation overrides.
 
@@ -148,7 +158,8 @@ def clean_operations(paths: dict) -> None:
     all endpoints in one flat group in the sidebar instead of splitting
     them by backend-side tags (`API`, `Prompts`, etc.).
 
-    Also applies `OPERATION_OVERRIDES` for summary/operationId/description.
+    Also applies `OPERATION_OVERRIDES` for summary/operationId/description and
+    `REQUEST_EXAMPLES` as the JSON request body example.
     """
     for path, methods in paths.items():
         for method, op in methods.items():
@@ -172,6 +183,12 @@ def clean_operations(paths: dict) -> None:
             override = OPERATION_OVERRIDES.get((path, method))
             if override:
                 op.update(override)
+
+            example = REQUEST_EXAMPLES.get((path, method))
+            if example:
+                body = op.get("requestBody", {}).get("content", {}).get("application/json")
+                if body is not None:
+                    body["example"] = example
 
 
 def load_spec(source: str) -> dict:
