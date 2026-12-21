@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Memic API",
-    "description": "Memic is a memory layer for AI applications. The Memic API lets you ingest documents, run semantic search and chat, and manage prompts \u2014 all scoped to an environment via a single API key.",
+    "description": "Memic is a memory layer for AI applications. The Memic API lets you ingest documents, run semantic search, and manage prompts \u2014 all scoped to an environment via a single API key.",
     "version": "1.0.0"
   },
   "paths": {
@@ -97,7 +97,11 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SearchRequest"
+                "$ref": "#/components/schemas/PublicSearchRequest"
+              },
+              "example": {
+                "query": "What are the key findings?",
+                "top_k": 5
               }
             }
           }
@@ -109,53 +113,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SearchResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "MemicApiKey": []
-          }
-        ]
-      }
-    },
-    "/api/v1/chat": {
-      "post": {
-        "tags": [
-          "Endpoints"
-        ],
-        "summary": "Chat with documents",
-        "description": "Grounded question-answering over the indexed documents in your environment. Returns an answer plus structured citations back to the source files.",
-        "operationId": "chat",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ChatRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChatResponse"
                 }
               }
             }
@@ -280,7 +237,7 @@
           "Endpoints"
         ],
         "summary": "Get file status",
-        "description": "Return the processing status of a file. Poll this endpoint until `status` is `ready` before issuing search or chat queries that expect the file's content.",
+        "description": "Return the processing status of a file. Poll this endpoint until `status` is `ready` before issuing search queries that expect the file's content.",
         "operationId": "getFileStatus",
         "parameters": [
           {
@@ -4621,6 +4578,39 @@
           "message": {
             "type": "string",
             "title": "Message"
+          },
+          "expires_in": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires In"
+          },
+          "refresh_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refresh Token"
+          },
+          "refresh_expires_in": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refresh Expires In"
           }
         },
         "type": "object",
@@ -4809,6 +4799,21 @@
         ],
         "title": "LoginRequest",
         "description": "Request body for user login."
+      },
+      "LogoutRequest": {
+        "properties": {
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token",
+            "description": "Refresh token to revoke"
+          }
+        },
+        "type": "object",
+        "required": [
+          "refresh_token"
+        ],
+        "title": "LogoutRequest",
+        "description": "Request body for /auth/logout \u2014 revokes the refresh token."
       },
       "MemberAdd": {
         "properties": {
@@ -5771,6 +5776,172 @@
         "title": "PromptVersionSummaryDTO",
         "description": "Lighter version shape for list views (no body, no variables)."
       },
+      "PublicChatRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Question",
+            "description": "User question"
+          },
+          "file_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Ids",
+            "description": "Optional file filter for semantic search"
+          },
+          "connector_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connector Id",
+            "description": "Optional connector ID for structured queries"
+          },
+          "force_route": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QueryRouteEnum"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Force a specific route (structured/semantic/hybrid)"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "description": "Number of chunks to retrieve",
+            "default": 5
+          },
+          "min_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Min Score",
+            "description": "Minimum similarity score",
+            "default": 0.2
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "PublicChatRequest",
+        "description": "Chat body for the public API; the API key fixes the project, so project_id is ignored."
+      },
+      "PublicSearchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Query",
+            "description": "The search query text",
+            "examples": [
+              "What are the key findings in the cybersecurity report?"
+            ]
+          },
+          "file_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Ids",
+            "description": "Optional list of file IDs to limit search scope"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "description": "Number of results to return (max 50)",
+            "default": 10
+          },
+          "min_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Min Score",
+            "description": "Minimum similarity score threshold (0.0 to 1.0). Relevant matches with text-embedding-3-large typically score 0.3-0.6; same default as chat",
+            "default": 0.2
+          },
+          "include_metadata": {
+            "type": "boolean",
+            "title": "Include Metadata",
+            "description": "Whether to include file and chunk metadata in results",
+            "default": true
+          },
+          "connector_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connector Id",
+            "description": "Optional: Force query to use a specific connector"
+          },
+          "force_route": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QueryRouteEnum"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional: Force query routing (structured, semantic, or hybrid)"
+          },
+          "metadata_filters": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MetadataFilters"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Metadata filters for vector search (reference_id, page_number, etc.). Used in lookup-based search where SQL returns filter values."
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "PublicSearchRequest",
+        "description": "Search body for the public API.\n\nThe API key already fixes the project and environment, so project_id and\nenvironment_slug are hidden from the schema and ignored if an older client\nstill sends them."
+      },
       "QueryRouteEnum": {
         "type": "string",
         "enum": [
@@ -5780,6 +5951,21 @@
         ],
         "title": "QueryRouteEnum",
         "description": "Query routing options."
+      },
+      "RefreshTokenRequest": {
+        "properties": {
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token",
+            "description": "Refresh token issued at login"
+          }
+        },
+        "type": "object",
+        "required": [
+          "refresh_token"
+        ],
+        "title": "RefreshTokenRequest",
+        "description": "Request body for /auth/refresh."
       },
       "RoutingInfo": {
         "properties": {
@@ -6388,8 +6574,8 @@
             "maximum": 1.0,
             "minimum": 0.0,
             "title": "Min Score",
-            "description": "Minimum similarity score threshold (0.0 to 1.0)",
-            "default": 0.7
+            "description": "Minimum similarity score threshold (0.0 to 1.0). Relevant matches with text-embedding-3-large typically score 0.3-0.6; same default as chat",
+            "default": 0.2
           },
           "include_metadata": {
             "type": "boolean",
@@ -6821,7 +7007,17 @@
           "expires_in": {
             "type": "integer",
             "title": "Expires In",
-            "description": "Token expiry time in seconds"
+            "description": "Access token expiry time in seconds"
+          },
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token",
+            "description": "Opaque refresh token"
+          },
+          "refresh_expires_in": {
+            "type": "integer",
+            "title": "Refresh Expires In",
+            "description": "Refresh token expiry time in seconds"
           },
           "user": {
             "$ref": "#/components/schemas/UserResponse",
@@ -6832,6 +7028,8 @@
         "required": [
           "access_token",
           "expires_in",
+          "refresh_token",
+          "refresh_expires_in",
           "user"
         ],
         "title": "SocialLoginResponse",
@@ -6904,13 +7102,25 @@
           "expires_in": {
             "type": "integer",
             "title": "Expires In",
-            "description": "Token expiry time in seconds"
+            "description": "Access token expiry time in seconds"
+          },
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token",
+            "description": "Opaque refresh token"
+          },
+          "refresh_expires_in": {
+            "type": "integer",
+            "title": "Refresh Expires In",
+            "description": "Refresh token expiry time in seconds"
           }
         },
         "type": "object",
         "required": [
           "access_token",
-          "expires_in"
+          "expires_in",
+          "refresh_token",
+          "refresh_expires_in"
         ],
         "title": "TokenResponse",
         "description": "Response body for authentication token."
@@ -7131,7 +7341,7 @@
   "tags": [
     {
       "name": "Endpoints",
-      "description": "All 10 Memic API endpoints."
+      "description": "All 9 Memic API endpoints."
     }
   ],
   "security": [

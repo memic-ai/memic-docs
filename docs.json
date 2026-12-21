@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Memic",
-  "description": "Memory for your AI applications. Ingest documents, search, chat, and manage prompts with a single API key.",
+  "description": "Memory for your AI applications. Ingest documents, search them, and manage prompts with a single API key.",
   "colors": {
     "primary": "#16a34a",
     "light": "#4ade80",
@@ -46,7 +46,6 @@
             "pages": [
               "guides/ingestion",
               "guides/search",
-              "guides/chat",
               "guides/environments",
               "guides/prompts",
               "guides/production-checklist"
@@ -55,7 +54,6 @@
           {
             "group": "Recipes",
             "pages": [
-              "recipes/chatbot-with-memory",
               "recipes/per-customer-isolation",
               "recipes/multi-tenant-rag"
             ]
@@ -128,7 +126,11 @@
       "display": "interactive"
     },
     "examples": {
-      "languages": ["python", "curl", "javascript"]
+      "languages": [
+        "python",
+        "curl",
+        "javascript"
+      ]
     }
   }
 }

@@ -115,19 +115,6 @@ curl "$MEMIC_BASE_URL/search" \
   }'
 ```
 
-## 6. Chat
-
-```bash
-curl "$MEMIC_BASE_URL/chat" \
-  -H "X-API-Key: $MEMIC_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "messages": [
-      {"role": "user", "content": "Summarize our refund policy"}
-    ]
-  }'
-```
-
 ## What's next?
 
 <Card title="API Reference" icon="book" href="/api-reference/introduction" horizontal>

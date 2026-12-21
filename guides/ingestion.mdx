@@ -43,7 +43,7 @@ files or spreadsheets can take longer.
 ## Polling vs waiting
 
 For interactive flows, poll `/files/{id}/status` every 2–5 seconds until
-`ready`. The endpoint has a higher rate limit than search/chat specifically
+`ready`. The endpoint has a higher rate limit than search specifically
 for this use case.
 
 For batch uploads where you don't need immediate feedback, upload everything

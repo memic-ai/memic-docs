@@ -3,8 +3,8 @@ title: "API Reference"
 description: "The Memic public API — 10 endpoints, one API key, zero IDs in the URL."
 ---
 
-The Memic public API is a small, focused REST surface for ingesting,
-searching, and chatting over your data. Every endpoint is scoped to an
+The Memic public API is a small, focused REST surface for ingesting
+and searching your data. Every endpoint is scoped to an
 environment via a single API key — no organization, project, or environment
 IDs in the URL.
 
@@ -28,9 +28,6 @@ full URL for clarity.
   </Card>
   <Card title="Search" icon="magnifying-glass">
     `POST /search` — Run semantic search scoped to your environment.
-  </Card>
-  <Card title="Chat" icon="comments">
-    `POST /chat` — Grounded chat over your indexed documents.
   </Card>
   <Card title="Files" icon="file">
     `GET /files`, `POST /files/init`, `POST /files/{id}/confirm`, `GET /files/{id}/status`, `DELETE /files/{id}`

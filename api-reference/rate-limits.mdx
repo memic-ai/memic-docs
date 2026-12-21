@@ -5,7 +5,7 @@ description: "How Memic rate-limits requests and how to handle 429 responses."
 
 Memic applies rate limits per API key to protect the service and ensure fair
 usage. Limits vary by endpoint — ingestion endpoints are more generous than
-search/chat because indexing is long-running but happens less often.
+search because indexing is long-running but happens less often.
 
 <Info>
   Rate limits are evolving as Memic scales. The numbers below are defaults; if
@@ -17,7 +17,6 @@ search/chat because indexing is long-running but happens less often.
 | Endpoint category | Limit | Window |
 |---|---|---|
 | Search (`POST /search`) | 60 requests | per minute |
-| Chat (`POST /chat`) | 30 requests | per minute |
 | File ingestion (`POST /files/init`, `/confirm`) | 120 requests | per minute |
 | Status polls (`GET /files/{id}/status`) | 300 requests | per minute |
 | List endpoints (`GET /files`, `GET /projects`) | 120 requests | per minute |
@@ -64,7 +63,7 @@ def call_with_retry(url, headers, json, max_attempts=5):
 
 ## Best practices
 
-- **Cache identical search/chat queries** — if you're running the same query
+- **Cache identical search queries** — if you're running the same query
   repeatedly (e.g. for every page view), add a short client-side cache
 - **Batch where you can** — use the list endpoint with `page_size=100`
   instead of polling item-by-item
